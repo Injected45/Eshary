@@ -200,9 +200,10 @@ Server-side functions:
 - **Light / dark (2026-12-02).** «شكل التطبيق» in Settings offers فاتح (white, the default when nothing was chosen), داكن (the original look) and كحلي (the old «عادي» navy). It is stored under `theme:visual-mode` (`lib/shared/visual_mode.dart`).
   - `AppColors` (`lib/core/theme.dart`) are **mutable statics**. `applyAppPalette(light:)` swaps them between `DarkColors` (exactly the old values) and `LightColors` (pale field, white cards, deep accents; `test/theme_palette_test.dart` checks WCAG contrast). `AppColors.onAccent` is the text on filled buttons.
   - **Nothing may hold a colour.** Never use `const` widgets, `static final` or top-level values built from `AppColors`; use getters. Colour defaults are nullable and resolved in `build`, as in `GlassCard.fill`. The 2026-12-02 change removed about 640 `const`s.
-  - The palette is applied before `runApp` (`applySavedVisualMode`). The root (`EsharyApp._followPalette`) re-applies it when the mode changes or the router moves. It then marks every element dirty (`repaintAllElements`), so a change repaints in place and keeps where you are and what you typed (tested in `visual_mode_test`).
-  - **The screens drawn over the dark photo stay dark in any mode** (`kAlwaysDarkRoutes`: `/sign-in`, `/admin-sign-in`, `/phone-login`, `/sign-up`, `/employee-sign-in`, `/trial-*`, `/onboarding`).
-    - This is keyed on the route, NOT the session: an employee's anonymous session starts while the sign-in screen still shows.
+  - The palette is applied before `runApp` (`applySavedVisualMode`). The root (`EsharyApp._followPalette`) re-applies it when the mode changes. It then marks every element dirty (`repaintAllElements`), so a change repaints in place and keeps where you are and what you typed (tested in `visual_mode_test`).
+  - **Every screen follows the mode, the sign-in ones too** (the owner, 2026-12-02).
+    - The photo behind welcome / sign-in / sign-up / employee sign-in gets `photoVeil()` (`lib/shared/glass.dart`): black on dark, a near-opaque white on light.
+    - The spinners on filled buttons use `AppColors.onAccent`.
     - The web shell (`web/index.html`, `manifest.json`) starts on the light field, with iOS status-bar style `default`.
   - `ESHARY_LIGHT=1 flutter test` runs the whole suite in light (`test/flutter_test_config.dart`). `SNAPSHOTS=<folder> flutter test --update-goldens` writes screenshots from `snap()` (`test/support/snap.dart`).
 - Default locale `Locale('ar')`, `Directionality.rtl` wraps the whole tree. The screens use `Almarai` (Regular, Bold, ExtraBold; the theme's family). `NotoNaskhArabic-Regular/Bold.ttf` stay in `assets/fonts/` for the PDF reports only (loaded by path; the Light, Medium and SemiBold files were removed in phase 3).

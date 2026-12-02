@@ -6,7 +6,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -85,37 +84,22 @@ class _EsharyAppState extends ConsumerState<EsharyApp> {
   // signOut twice if the provider re-emits while the call is in flight.
   bool _signingOut = false;
 
-  late final GoRouter _router;
-
   @override
   void initState() {
     super.initState();
-    // the palette also follows the screen shown (the sign-in screens stay
-    // dark): every navigation is checked
-    _router = ref.read(routerProvider);
-    _router.routerDelegate.addListener(_followPalette);
     // the saved "no screenshots" choice is applied as soon as the window exists
     WidgetsBinding.instance.addPostFrameCallback((_) {
       applySecureScreen(ref.read(secureScreenProvider));
     });
   }
 
-  @override
-  void dispose() {
-    _router.routerDelegate.removeListener(_followPalette);
-    super.dispose();
-  }
-
-  /// Puts the palette of the chosen mode and of the screen shown in place
-  /// (see lightPaletteFor), then repaints every screen. Never inside a build:
+  /// Puts the palette of the chosen mode in place (see lightPaletteFor), then
+  /// repaints every screen. Never inside a build:
   /// a change noticed during one waits for the end of that frame.
   void _followPalette() {
     void apply() {
       if (!mounted) return;
-      final light = lightPaletteFor(
-        ref.read(visualModeProvider),
-        route: _router.routerDelegate.currentConfiguration.uri.path,
-      );
+      final light = lightPaletteFor(ref.read(visualModeProvider));
       if (light == AppColors.isLight) return;
       applyAppPalette(light: light);
       SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());

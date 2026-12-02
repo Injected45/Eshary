@@ -46,23 +46,20 @@ void main() {
     expect(decodeVisualMode('light'), AppVisualMode.light);
   });
 
-  test('the screens over the dark photo stay dark, the rest follow the mode',
+  test('every screen follows the mode, the sign-in ones too', () {
+    expect(lightPaletteFor(AppVisualMode.light), isTrue);
+    expect(lightPaletteFor(AppVisualMode.deep), isFalse);
+    expect(lightPaletteFor(AppVisualMode.calm), isFalse);
+  });
+
+  test('the photo of the sign-in screens: a white veil on light, black on dark',
       () {
-    for (final r in [
-      '/sign-in',
-      '/employee-sign-in',
-      '/admin-sign-in',
-      '/phone-login',
-      '/trial-request',
-      '/onboarding',
-    ]) {
-      expect(lightPaletteFor(AppVisualMode.light, route: r), isFalse, reason: r);
-    }
-    for (final r in ['/', '/employee-home', '/splash', '/subscription']) {
-      expect(lightPaletteFor(AppVisualMode.light, route: r), isTrue, reason: r);
-      expect(lightPaletteFor(AppVisualMode.deep, route: r), isFalse, reason: r);
-      expect(lightPaletteFor(AppVisualMode.calm, route: r), isFalse, reason: r);
-    }
+    addTearDown(() => applyAppPalette(light: false));
+    applyAppPalette(light: true);
+    expect(photoVeil().every((c) => c.r == 1 && c.g == 1 && c.b == 1), isTrue);
+    expect(photoVeil().first.a, greaterThanOrEqualTo(0.8));
+    applyAppPalette(light: false);
+    expect(photoVeil().every((c) => c.r == 0 && c.g == 0 && c.b == 0), isTrue);
   });
 
   testWidgets(

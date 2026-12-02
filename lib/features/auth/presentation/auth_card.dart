@@ -28,10 +28,7 @@ class AuthCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.55),
-                    Colors.black.withValues(alpha: 0.75),
-                  ],
+                  colors: photoVeil(),
                 ),
               ),
             ),

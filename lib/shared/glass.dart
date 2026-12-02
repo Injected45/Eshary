@@ -81,6 +81,19 @@ class GlassCard extends StatelessWidget {
   }
 }
 
+/// The veil over the sign-in screens' photo: black in the dark mode (white
+/// text on it), a near-opaque white in the light one (dark text on it, the
+/// photo still showing through).
+List<Color> photoVeil() => AppColors.isLight
+    ? [
+        Colors.white.withValues(alpha: 0.80),
+        Colors.white.withValues(alpha: 0.93),
+      ]
+    : [
+        Colors.black.withValues(alpha: 0.55),
+        Colors.black.withValues(alpha: 0.75),
+      ];
+
 /// Subtle "section" container without the card chrome — flatter glass.
 class GlassPanel extends StatelessWidget {
   const GlassPanel({

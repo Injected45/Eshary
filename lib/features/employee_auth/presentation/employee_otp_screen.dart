@@ -142,7 +142,7 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
         if (!didPop) _cancel();
       },
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: AppColors.bgDeep,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -230,12 +230,12 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
                       FilledButton(
                         onPressed: (_busy || !_sent) ? null : _verify,
                         child: _busy
-                            ? const SizedBox(
+                            ? SizedBox(
                                 height: 18,
                                 width: 18,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.black,
+                                  color: AppColors.onAccent,
                                 ),
                               )
                             : const Text('تأكيد'),

@@ -682,13 +682,17 @@ class _ScenePainter extends CustomPainter {
     canvas.drawCircle(
       bodyCenter + const Offset(40, 0),
       8,
-      Paint()..color = Colors.white.withValues(alpha: 0.7),
+      // the handle on the door: white on the dark panel, ink on the white one
+      Paint()
+        ..color = (AppColors.isLight ? AppColors.textLow : Colors.white)
+            .withValues(alpha: 0.7),
     );
     canvas.drawLine(
       bodyCenter + const Offset(40, -16),
       bodyCenter + const Offset(40, 16),
       Paint()
-        ..color = Colors.white.withValues(alpha: 0.5)
+        ..color = (AppColors.isLight ? AppColors.textLow : Colors.white)
+            .withValues(alpha: 0.5)
         ..strokeWidth = 3,
     );
     canvas.restore();

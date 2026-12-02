@@ -318,7 +318,10 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
 
   /// The administrator's request, impossible to miss.
   Widget _infoBox(String note) {
-    const orange = Color(0xFFFF8A00);
+    // bright on the dark field; orange-700 on the light one (5:1 on white)
+    final orange = AppColors.isLight
+        ? const Color(0xFFC2410C)
+        : const Color(0xFFFF8A00);
     return Container(
       key: const ValueKey('info-request'),
       margin: const EdgeInsets.symmetric(vertical: 8),
@@ -331,7 +334,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               FaIcon(FontAwesomeIcons.triangleExclamation,
                   size: 15, color: orange),
@@ -388,12 +391,12 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
         key: const ValueKey('trial-activate'),
         onPressed: _busy ? null : _activate,
         child: _busy
-            ? const SizedBox(
+            ? SizedBox(
                 height: 18,
                 width: 18,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.black,
+                  color: AppColors.onAccent,
                 ),
               )
             : const Text('تفعيل التجربة'),

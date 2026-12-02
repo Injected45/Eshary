@@ -174,12 +174,12 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
             key: const ValueKey('trial-submit'),
             onPressed: _busy ? null : _submit,
             child: _busy
-                ? const SizedBox(
+                ? SizedBox(
                     height: 18,
                     width: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.black,
+                      color: AppColors.onAccent,
                     ),
                   )
                 : const Text('إرسال الطلب'),

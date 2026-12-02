@@ -66,10 +66,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.55),
-                    Colors.black.withValues(alpha: 0.75),
-                  ],
+                  colors: photoVeil(),
                 ),
               ),
             ),
@@ -155,12 +152,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         FilledButton(
                           onPressed: _busy ? null : _submit,
                           child: _busy
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 18,
                                   width: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.black,
+                                    color: AppColors.onAccent,
                                   ),
                                 )
                               : const Text('إنشاء'),

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'support/snap.dart';
 
 /// New subscribers come in through a trial request: no e-mail sign-up, no
 /// invitation QR, no SMS, no Google.
@@ -51,6 +52,7 @@ void main() {
     expect(find.byKey(const ValueKey('welcome-invite')), findsNothing);
     expect(find.byKey(const ValueKey('welcome-member')), findsNothing);
     expect(find.textContaining('Google'), findsNothing);
+    await snap(tester, 'welcome');
   });
 
   testWidgets('welcome offers to follow a request already sent',
@@ -67,6 +69,7 @@ void main() {
   testWidgets('the request form asks for name, business, phone and consent',
       (tester) async {
     await pump(tester, const TrialRequestScreen());
+    await snap(tester, 'trial-request');
     expect(find.byKey(const ValueKey('trial-manager')), findsOneWidget);
     expect(find.byKey(const ValueKey('trial-business')), findsOneWidget);
     expect(find.byKey(const ValueKey('country-code')), findsOneWidget);
