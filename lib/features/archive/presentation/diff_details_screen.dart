@@ -502,10 +502,13 @@ class _BigDiffCard extends StatelessWidget {
                 width: 1.5,
               ),
             ),
-            child: const FaIcon(
+            child: FaIcon(
               FontAwesomeIcons.scaleBalanced,
               size: 32,
-              color: Color(0xFFE0B341),
+              // a deeper gold on the light field (the bright one is about 2:1 on white)
+              color: AppColors.isLight
+                  ? LightColors.cancelled
+                  : const Color(0xFFE0B341),
             ),
           ),
           const SizedBox(width: 18),

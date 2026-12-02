@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,25 +22,48 @@ AppVisualMode decodeVisualMode(String? s) => switch (s) {
       _ => AppVisualMode.light,
     };
 
-/// Whether the LIGHT palette is shown. Before signing in the app stays dark
-/// in any mode: the welcome, sign-in and onboarding screens are drawn over the
-/// dark photo with white text and drawings, which would vanish on white.
-bool lightPaletteFor(AppVisualMode mode, {required bool signedIn}) =>
-    signedIn && mode == AppVisualMode.light;
+/// The screens drawn over the dark photo, with white text and drawings that
+/// would vanish on white: dark in ANY mode. Keyed on the screen, not on the
+/// session — an employee's anonymous session starts while the sign-in screen
+/// is still showing (and the QR preview keeps one there).
+const kAlwaysDarkRoutes = {
+  '/sign-in', // the welcome screen
+  '/admin-sign-in',
+  '/phone-login',
+  '/sign-up',
+  '/employee-sign-in',
+  '/trial-request',
+  '/trial-follow',
+  '/onboarding',
+};
 
-/// Read before runApp, so the first frame is already in the right palette
-/// (it would flash in the other one).
-AppVisualMode applySavedVisualMode(
-  SharedPreferences prefs, {
-  required bool signedIn,
-}) {
+/// Whether the LIGHT palette is shown on [route].
+bool lightPaletteFor(AppVisualMode mode, {required String route}) =>
+    mode == AppVisualMode.light && !kAlwaysDarkRoutes.contains(route);
+
+/// Read before runApp (the app starts on the splash), so the first frame is
+/// already in the right palette (it would flash in the other one).
+AppVisualMode applySavedVisualMode(SharedPreferences prefs) {
   final mode = decodeVisualMode(prefs.getString(visualModeKey));
-  applyAppPalette(light: lightPaletteFor(mode, signedIn: signedIn));
+  applyAppPalette(light: lightPaletteFor(mode, route: '/splash'));
   return mode;
 }
 
+/// Repaints every screen under [root] after the palette changed: the colours
+/// are plain statics, so a widget shows the new ones only when it builds
+/// again. Marking every element dirty keeps where the user is and what they
+/// typed (a remount would not).
+void repaintAllElements(Element root) {
+  void mark(Element e) {
+    e.markNeedsBuild();
+    e.visitChildren(mark);
+  }
+
+  root.visitChildren(mark);
+}
+
 /// The chosen mode. The ROOT applies the palette that goes with it (and with
-/// the session) before every screen repaints: see EsharyApp in main.dart.
+/// the screen shown) before every screen repaints: see EsharyApp in main.dart.
 class VisualModeNotifier extends StateNotifier<AppVisualMode> {
   VisualModeNotifier(this._cache)
       : super(decodeVisualMode(_cache.readString(visualModeKey)));

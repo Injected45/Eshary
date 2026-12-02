@@ -2,15 +2,16 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/env.dart';
 import 'core/router.dart';
-import 'core/supabase_provider.dart';
 import 'core/theme.dart';
 import 'features/app_update/presentation/update_gate.dart';
 import 'features/trial/presentation/subscription_banner.dart';
@@ -37,12 +38,8 @@ Future<void> main() async {
     anonKey: Env.supabaseAnonKey,
   );
   final prefs = await SharedPreferences.getInstance();
-  // the saved light / dark mode BEFORE the first frame (it would flash);
-  // dark before signing in (see lightPaletteFor)
-  applySavedVisualMode(
-    prefs,
-    signedIn: Supabase.instance.client.auth.currentSession != null,
-  );
+  // the saved light / dark mode BEFORE the first frame (it would flash)
+  applySavedVisualMode(prefs);
   SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());
   AppLogger.init(prefs);
   // Whenever a session ends (sign-out, a deleted or blocked account, an expired
@@ -88,47 +85,56 @@ class _EsharyAppState extends ConsumerState<EsharyApp> {
   // signOut twice if the provider re-emits while the call is in flight.
   bool _signingOut = false;
 
+  late final GoRouter _router;
+
   @override
   void initState() {
     super.initState();
+    // the palette also follows the screen shown (the sign-in screens stay
+    // dark): every navigation is checked
+    _router = ref.read(routerProvider);
+    _router.routerDelegate.addListener(_followPalette);
     // the saved "no screenshots" choice is applied as soon as the window exists
     WidgetsBinding.instance.addPostFrameCallback((_) {
       applySecureScreen(ref.read(secureScreenProvider));
     });
   }
 
-  /// Repaints EVERY screen in place after the light / dark mode changed:
-  /// the colours are plain statics (see applyAppPalette), so a widget only
-  /// shows the new ones when it builds again. Marking every element dirty
-  /// keeps where the user is and what they typed (a remount would not).
-  void _repaintAll() {
-    void mark(Element e) {
-      e.markNeedsBuild();
-      e.visitChildren(mark);
-    }
-
-    (context as Element).visitChildren(mark);
+  @override
+  void dispose() {
+    _router.routerDelegate.removeListener(_followPalette);
+    super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final router = ref.watch(routerProvider);
-    // the palette follows the chosen mode and the session (dark before
-    // signing in): applied here, OUTSIDE a build, then every screen repaints
-    void follow() {
+  /// Puts the palette of the chosen mode and of the screen shown in place
+  /// (see lightPaletteFor), then repaints every screen. Never inside a build:
+  /// a change noticed during one waits for the end of that frame.
+  void _followPalette() {
+    void apply() {
+      if (!mounted) return;
       final light = lightPaletteFor(
         ref.read(visualModeProvider),
-        signedIn: ref.read(currentSessionProvider) != null,
+        route: _router.routerDelegate.currentConfiguration.uri.path,
       );
       if (light == AppColors.isLight) return;
       applyAppPalette(light: light);
       SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());
       setState(() {}); // the theme
-      _repaintAll(); // every screen
+      repaintAllElements(context as Element); // every screen
     }
 
-    ref.listen(visualModeProvider, (_, __) => follow());
-    ref.listen(currentSessionProvider, (_, __) => follow());
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) => apply());
+    } else {
+      apply();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final router = ref.watch(routerProvider);
+    ref.listen(visualModeProvider, (_, __) => _followPalette());
 
     // Force-logout when an admin blocks this user. Acts only when:
     //  - there is a current session (otherwise nothing to sign out),

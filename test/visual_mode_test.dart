@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:eshary/core/theme.dart';
 import 'package:eshary/shared/cache.dart';
+import 'package:eshary/shared/glass.dart';
 import 'package:eshary/shared/liquid_background.dart';
 import 'package:eshary/shared/visual_mode.dart';
 import 'package:flutter/material.dart';
@@ -45,11 +46,83 @@ void main() {
     expect(decodeVisualMode('light'), AppVisualMode.light);
   });
 
-  test('dark before signing in, the chosen mode after', () {
-    expect(lightPaletteFor(AppVisualMode.light, signedIn: false), isFalse);
-    expect(lightPaletteFor(AppVisualMode.light, signedIn: true), isTrue);
-    expect(lightPaletteFor(AppVisualMode.deep, signedIn: true), isFalse);
-    expect(lightPaletteFor(AppVisualMode.calm, signedIn: true), isFalse);
+  test('the screens over the dark photo stay dark, the rest follow the mode',
+      () {
+    for (final r in [
+      '/sign-in',
+      '/employee-sign-in',
+      '/admin-sign-in',
+      '/phone-login',
+      '/trial-request',
+      '/onboarding',
+    ]) {
+      expect(lightPaletteFor(AppVisualMode.light, route: r), isFalse, reason: r);
+    }
+    for (final r in ['/', '/employee-home', '/splash', '/subscription']) {
+      expect(lightPaletteFor(AppVisualMode.light, route: r), isTrue, reason: r);
+      expect(lightPaletteFor(AppVisualMode.deep, route: r), isFalse, reason: r);
+      expect(lightPaletteFor(AppVisualMode.calm, route: r), isFalse, reason: r);
+    }
+  });
+
+  testWidgets(
+      'switching repaints the screen in place: new colours, the typed text '
+      'kept', (tester) async {
+    applyAppPalette(light: false);
+    addTearDown(() => applyAppPalette(light: false));
+    final typed = TextEditingController();
+    addTearDown(typed.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GlassCard(
+            key: const ValueKey('card'),
+            child: Column(
+              children: [
+                // a widget that reads a colour in its build
+                Builder(
+                  builder: (_) => Text(
+                    'الرصيد',
+                    key: const ValueKey('label'),
+                    style: TextStyle(color: AppColors.textHigh),
+                  ),
+                ),
+                TextField(key: const ValueKey('field'), controller: typed),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byKey(const ValueKey('field')), '1500');
+    Color label() =>
+        tester.widget<Text>(find.byKey(const ValueKey('label'))).style!.color!;
+    Color cardFill() {
+      final box = tester
+          .widgetList<Container>(
+            find.descendant(
+              of: find.byKey(const ValueKey('card')),
+              matching: find.byType(Container),
+            ),
+          )
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .firstWhere((d) => d.gradient != null);
+      return (box.gradient! as LinearGradient).colors.first;
+    }
+
+    expect(label(), DarkColors.textHigh);
+    expect(cardFill(), DarkColors.glassFill);
+
+    // what the root does on a change: the palette, then every element
+    applyAppPalette(light: true);
+    repaintAllElements(tester.binding.rootElement!);
+    await tester.pump();
+
+    expect(label(), LightColors.textHigh, reason: 'the text repainted');
+    expect(cardFill(), LightColors.glassFill, reason: 'the card repainted');
+    expect(typed.text, '1500', reason: 'what was typed stays');
+    expect(find.text('1500'), findsOneWidget);
   });
 
   testWidgets('LiquidBackground paints the base colour of the chosen mode',
