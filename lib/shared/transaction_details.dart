@@ -315,7 +315,7 @@ class _DateLine extends StatelessWidget {
         Expanded(
           child: Text(
             'التاريخ والوقت : $dateStr ، $timeStr',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               color: AppColors.textLow,
             ),
@@ -385,7 +385,7 @@ class _DetailSection extends StatelessWidget {
               child: rows[i].child,
             ),
             if (i < rows.length - 1)
-              const Divider(
+              Divider(
                 height: 1,
                 thickness: 0.5,
                 color: AppColors.glassBorder,
@@ -419,13 +419,13 @@ class _DetailRow extends StatelessWidget {
             width: 130,
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 color: AppColors.textLow,
               ),
             ),
           ),
-          const Text(
+          Text(
             ':',
             style: TextStyle(
               fontSize: 13,

@@ -76,7 +76,7 @@ class TreasuryScreen extends ConsumerWidget {
           child: Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ),
         data: (rows) {
@@ -138,7 +138,7 @@ class TreasuryScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               const ProfitSection(),
               const SizedBox(height: 20),
-              const Padding(
+              Padding(
                 padding: EdgeInsetsDirectional.only(start: 4, bottom: 8),
                 child: Text(
                   'الحسابات',
@@ -150,7 +150,7 @@ class TreasuryScreen extends ConsumerWidget {
                 ),
               ),
               if (rows.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 40),
                   child: Center(
                     child: Text(
@@ -185,7 +185,7 @@ class _SummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'متوسط سعر تكلفة الدولار',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: AppColors.textMid),
@@ -194,7 +194,7 @@ class _SummaryCard extends StatelessWidget {
           Text(
             avg == null ? '—' : '${formatCost(avg)} د.ل',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.w800,
               color: AppColors.accent,
@@ -222,7 +222,7 @@ class _SummaryCard extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
                     'ربح غير محقق لو بيع الآن بآخر سعر بيع',
                     style: TextStyle(fontSize: 12, color: AppColors.textMid),
@@ -246,11 +246,11 @@ class _SummaryCard extends StatelessWidget {
                   ? 'حساب واحد فيه دولار بلا سعر تكلفة. حدّد سعر أول المدة له.'
                   : '${totals.uncosted} حسابات فيها دولار بلا سعر تكلفة. حدّد سعر أول المدة لها.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.warning),
+              style: TextStyle(fontSize: 12, color: AppColors.warning),
             ),
           ],
           const SizedBox(height: 10),
-          const Text(
+          Text(
             'يتغير سعر التكلفة مع كل شراء بسعره، ولا يغيّره البيع.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 11, color: AppColors.textLow),
@@ -273,13 +273,13 @@ class _Figure extends StatelessWidget {
         Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 11, color: AppColors.textLow),
+          style: TextStyle(fontSize: 11, color: AppColors.textLow),
         ),
         const SizedBox(height: 4),
         Text(
           value,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w700,
             color: AppColors.textHigh,
@@ -303,7 +303,7 @@ class _AccountCostCard extends ConsumerWidget {
         children: [
           Text(
             p.accountName,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
               color: AppColors.textHigh,
@@ -311,7 +311,7 @@ class _AccountCostCard extends ConsumerWidget {
           ),
           Text(
             p.companyName,
-            style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+            style: TextStyle(fontSize: 12, color: AppColors.textLow),
           ),
           const SizedBox(height: 12),
           _Line('الرصيد', '\$${formatMoney(p.balance)}'),
@@ -486,7 +486,7 @@ class _Line extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: AppColors.textMid),
+              style: TextStyle(fontSize: 13, color: AppColors.textMid),
             ),
           ),
           const SizedBox(width: 12),
@@ -549,7 +549,7 @@ class _CostDialogState extends State<_CostDialog> {
             const SizedBox(height: 8),
             Text(
               'السعر الحالي ${formatCost(p.costRate!)} سيُستبدل، ويُحفظ التصحيح في السجل.',
-              style: const TextStyle(fontSize: 12, color: AppColors.warning),
+              style: TextStyle(fontSize: 12, color: AppColors.warning),
             ),
           ],
           const SizedBox(height: 12),
@@ -567,7 +567,7 @@ class _CostDialogState extends State<_CostDialog> {
           ),
           if (rate > 0 && !valid) ...[
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'سعر غير معقول: يجب أن يكون بين 1 و 100 دينار للدولار.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: AppColors.negative),
@@ -578,7 +578,7 @@ class _CostDialogState extends State<_CostDialog> {
               // balance × cost to 6 decimals, as the database values it
               'القيمة الدفترية: ${formatMoney((p.balance * rate * 100).round() / 100)} د.ل',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+              style: TextStyle(fontSize: 12, color: AppColors.textMid),
             ),
           ],
         ],

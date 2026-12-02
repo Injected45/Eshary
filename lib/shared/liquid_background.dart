@@ -6,12 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/theme.dart';
 import 'visual_mode.dart';
 
-/// Dark background with three soft radial blobs behind every screen, the
+/// The field behind every screen, with three soft radial blobs: the
 /// "liquid glass" depth. Painted ONCE: it used to move (a 60 fps repaint
 /// under a full-screen blur on every screen, idle or not, so the phone's GPU
 /// and battery never rested). The gradients already fade to nothing, so the
 /// blur added nothing visible. The deep
-/// base colour comes from [visualModeProvider]: 'deep' is the original OLED
+/// base colour comes from [visualModeProvider]: 'light' is the pale field of
+/// the light mode (its blobs are faint tints), 'deep' is the original OLED
 /// black, 'calm' is a softer navy. The glass bars and panels drawn on top are
 /// transparent, so they adapt by themselves.
 class LiquidBackground extends ConsumerWidget {
@@ -21,15 +22,18 @@ class LiquidBackground extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(visualModeProvider);
-    final base =
-        mode == AppVisualMode.calm ? AppColors.bgCalm : AppColors.bgDeep;
+    // the palette in use (dark before signing in, whatever the mode)
+    final light = AppColors.isLight;
+    final base = !light && mode == AppVisualMode.calm
+        ? AppColors.bgCalm
+        : AppColors.bgDeep;
     return Stack(
       fit: StackFit.expand,
       children: [
         ColoredBox(key: const ValueKey('liquid-base'), color: base),
         RepaintBoundary(
           child: CustomPaint(
-            painter: _BlobsPainter(progress: 0),
+            painter: _BlobsPainter(progress: 0, light: light),
             isComplex: true,
             size: Size.infinite,
           ),
@@ -41,8 +45,13 @@ class LiquidBackground extends ConsumerWidget {
 }
 
 class _BlobsPainter extends CustomPainter {
-  _BlobsPainter({required this.progress});
+  _BlobsPainter({required this.progress, required this.light});
   final double progress;
+
+  /// The light mode: the same hues as the dark one (the brighter ones), at a
+  /// third of the strength, so the field stays near white.
+  final bool light;
+  double get _k => light ? 0.3 : 1;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -56,8 +65,8 @@ class _BlobsPainter extends CustomPainter {
     final p1 = Paint()
       ..shader = RadialGradient(
         colors: [
-          AppColors.accent.withValues(alpha: 0.45),
-          AppColors.accent.withValues(alpha: 0.0),
+          DarkColors.accent.withValues(alpha: 0.45 * _k),
+          DarkColors.accent.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: c1, radius: r1));
     canvas.drawCircle(c1, r1, p1);
@@ -70,8 +79,8 @@ class _BlobsPainter extends CustomPainter {
     final p2 = Paint()
       ..shader = RadialGradient(
         colors: [
-          AppColors.positive.withValues(alpha: 0.30),
-          AppColors.positive.withValues(alpha: 0.0),
+          DarkColors.positive.withValues(alpha: 0.30 * _k),
+          DarkColors.positive.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: c2, radius: r2));
     canvas.drawCircle(c2, r2, p2);
@@ -84,7 +93,7 @@ class _BlobsPainter extends CustomPainter {
     final p3 = Paint()
       ..shader = RadialGradient(
         colors: [
-          const Color(0xFF8B5CF6).withValues(alpha: 0.20),
+          const Color(0xFF8B5CF6).withValues(alpha: 0.20 * _k),
           const Color(0xFF8B5CF6).withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: c3, radius: r3));
@@ -93,5 +102,5 @@ class _BlobsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BlobsPainter oldDelegate) =>
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress || oldDelegate.light != light;
 }

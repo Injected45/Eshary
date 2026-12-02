@@ -48,7 +48,7 @@ class ClientsScreen extends ConsumerWidget {
               EdgeInsets.fromLTRB(16, 16, 16, contentBottomPadding(context)),
           children: [
             if (clients.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
@@ -62,7 +62,7 @@ class ClientsScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _ClientTile(client: c),
               ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Text(
                 'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -89,7 +89,7 @@ class _ClientTile extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         children: [
-          const FaIcon(FontAwesomeIcons.user,
+          FaIcon(FontAwesomeIcons.user,
               size: 16, color: AppColors.accent),
           const SizedBox(width: 12),
           Expanded(
@@ -98,7 +98,7 @@ class _ClientTile extends ConsumerWidget {
               children: [
                 Text(
                   client.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textHigh,
@@ -107,7 +107,7 @@ class _ClientTile extends ConsumerWidget {
                 const SizedBox(height: 2),
                 Text(
                   client.company ?? '—',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textLow,
                   ),
@@ -130,7 +130,7 @@ class _ClientTile extends ConsumerWidget {
           ),
           IconButton(
             tooltip: 'حذف',
-            icon: const FaIcon(
+            icon: FaIcon(
               FontAwesomeIcons.trash,
               size: 14,
               color: AppColors.negative,

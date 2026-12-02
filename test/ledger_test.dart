@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 final _t0 = DateTime.utc(2026, 10, 29, 9);
 
@@ -218,6 +219,7 @@ void main() {
         '300.50 د.ل',
       );
       expect(find.text('عجز الجرد'), findsOneWidget);
+      await snap(tester, 'ledger');
     });
 
     testWidgets('the balance sheet says it balances', (tester) async {

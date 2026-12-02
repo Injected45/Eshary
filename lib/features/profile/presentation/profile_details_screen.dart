@@ -93,7 +93,7 @@ class ProfileDetailsScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Text(
                     fullName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textHigh,
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -101,14 +101,14 @@ class ProfileDetailsScreen extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'البريد الإلكتروني',
                   style: TextStyle(color: AppColors.textLow, fontSize: 11),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   email,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -156,8 +156,9 @@ class ProfileDetailsScreen extends ConsumerWidget {
       alignment: Alignment.center,
       child: Text(
         initial,
-        style: const TextStyle(
-          color: Colors.white,
+        // on the panel colour: white on dark, ink on the white panel
+        style: TextStyle(
+          color: AppColors.textHigh,
           fontSize: 28,
           fontWeight: FontWeight.w700,
         ),
@@ -179,7 +180,7 @@ class ProfileDetailsScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'تأكيد تسجيل الخروج',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -189,7 +190,7 @@ class ProfileDetailsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'هل أنت متأكد من تسجيل الخروج؟',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -246,13 +247,13 @@ class _PlanCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.crown,
                 size: 18,
                 color: AppColors.warning,
               ),
               const SizedBox(width: 10),
-              const Text(
+              Text(
                 'الخطة الحالية',
                 style: TextStyle(
                   color: AppColors.textHigh,
@@ -292,7 +293,7 @@ class _PlanCard extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 10),
                 child: Text(
                   lines.join(' · '),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 12,
                   ),
@@ -418,9 +419,12 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
         context,
         SnackBar(
           backgroundColor: AppColors.positive.withValues(alpha: 0.85),
-          content: const Text(
+          content: Text(
             'تم تحديث كلمة المرور',
-            style: TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: AppColors.onAccent,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       );
@@ -492,7 +496,7 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
                 height: 16,
                 margin: const EdgeInsetsDirectional.only(end: 8),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     colors: [AppColors.accent, AppColors.positive],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -500,7 +504,7 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'تغيير كلمة المرور',
                   style: TextStyle(
@@ -522,7 +526,7 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
             labelText: 'كلمة المرور الجديدة',
             helperText: 'يُفضَّل 12 حرفاً فأكثر مع أرقام ورموز',
             prefixIcon:
-                const Icon(Icons.lock_outline, color: AppColors.textLow),
+                Icon(Icons.lock_outline, color: AppColors.textLow),
             suffixIcon: _eye(),
           ),
         ),
@@ -534,7 +538,7 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
           decoration: InputDecoration(
             labelText: 'تأكيد كلمة المرور الجديدة',
             prefixIcon:
-                const Icon(Icons.lock_outline, color: AppColors.textLow),
+                Icon(Icons.lock_outline, color: AppColors.textLow),
             suffixIcon: _eye(),
           ),
         ),
@@ -552,7 +556,7 @@ class _ChangePasswordSectionState extends ConsumerState<ChangePasswordSection> {
             ),
             child: Text(
               _error!,
-              style: const TextStyle(color: AppColors.negative),
+              style: TextStyle(color: AppColors.negative),
             ),
           ),
         const SizedBox(height: 16),

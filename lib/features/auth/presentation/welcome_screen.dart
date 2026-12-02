@@ -71,14 +71,14 @@ class WelcomeScreen extends ConsumerWidget {
                             border:
                                 Border.all(color: AppColors.glassBorderStrong),
                           ),
-                          child: const FaIcon(
+                          child: FaIcon(
                             FontAwesomeIcons.lock,
                             size: 22,
                             color: AppColors.accent,
                           ),
                         ),
                         const SizedBox(height: 18),
-                        const Text(
+                        Text(
                           'مرحباً بك في تطبيق إشاري',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -89,7 +89,7 @@ class WelcomeScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        const Text(
+                        Text(
                           'اختر طريقة الدخول',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -124,7 +124,7 @@ class WelcomeScreen extends ConsumerWidget {
                         const SizedBox(height: 12),
                         OutlinedButton.icon(
                           onPressed: () => context.go('/employee-sign-in'),
-                          icon: const FaIcon(
+                          icon: FaIcon(
                             FontAwesomeIcons.userTie,
                             size: 16,
                             color: AppColors.accent,
@@ -141,7 +141,7 @@ class WelcomeScreen extends ConsumerWidget {
                         const SizedBox(height: 8),
                         TextButton(
                           onPressed: () => context.go('/admin-sign-in'),
-                          child: const Text(
+                          child: Text(
                             'دخول المدير',
                             style: TextStyle(
                               color: AppColors.textLow,
@@ -155,7 +155,7 @@ class WelcomeScreen extends ConsumerWidget {
                             TextButton(
                               key: const ValueKey('welcome-privacy'),
                               onPressed: () => context.push('/privacy'),
-                              child: const Text(
+                              child: Text(
                                 'سياسة الخصوصية',
                                 style: TextStyle(
                                   color: AppColors.textLow,
@@ -166,7 +166,7 @@ class WelcomeScreen extends ConsumerWidget {
                             TextButton(
                               key: const ValueKey('welcome-terms'),
                               onPressed: () => context.push('/terms'),
-                              child: const Text(
+                              child: Text(
                                 'شروط الاستخدام',
                                 style: TextStyle(
                                   color: AppColors.textLow,
@@ -183,7 +183,7 @@ class WelcomeScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SafeArea(
+          SafeArea(
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(

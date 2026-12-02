@@ -58,7 +58,7 @@ class _EmployeesReportScreenState extends ConsumerState<EmployeesReportScreen> {
           Text(
             _period.label,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12.5, color: AppColors.textMid),
+            style: TextStyle(fontSize: 12.5, color: AppColors.textMid),
           ),
           const SizedBox(height: 8),
           async.when(
@@ -90,7 +90,7 @@ class _EmployeesReportScreenState extends ConsumerState<EmployeesReportScreen> {
                           if (total > 0)
                             Text(
                               '${((e.saleUsd + e.buyUsd) / total * 100).round()} % من الحجم',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 color: AppColors.textMid,
                               ),

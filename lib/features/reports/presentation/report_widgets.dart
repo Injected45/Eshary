@@ -29,7 +29,7 @@ class ReportSectionTitle extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(start: 4, top: 18, bottom: 8),
         child: Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w800,
             color: AppColors.textHigh,
@@ -54,7 +54,7 @@ class ReportLine extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(fontSize: 13, color: AppColors.textLow),
+                style: TextStyle(fontSize: 13, color: AppColors.textLow),
               ),
             ),
             Text(
@@ -98,7 +98,7 @@ class ReportTile extends StatelessWidget {
             Text(
               label,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11.5, color: AppColors.textMid),
+              style: TextStyle(fontSize: 11.5, color: AppColors.textMid),
             ),
             const SizedBox(height: 4),
             FittedBox(
@@ -119,7 +119,7 @@ class ReportTile extends StatelessWidget {
                 sub!,
                 textAlign: TextAlign.center,
                 style:
-                    const TextStyle(fontSize: 10.5, color: AppColors.textLow),
+                    TextStyle(fontSize: 10.5, color: AppColors.textLow),
               ),
             ],
           ],
@@ -163,9 +163,11 @@ class ReportCard extends StatelessWidget {
 }
 
 class ReportMessage extends StatelessWidget {
-  const ReportMessage(this.text, {super.key, this.color = AppColors.textLow});
+  const ReportMessage(this.text, {super.key, Color? color}) : _color = color;
   final String text;
-  final Color color;
+  // the default follows the light / dark mode
+  final Color? _color;
+  Color get color => _color ?? AppColors.textLow;
 
   @override
   Widget build(BuildContext context) => Padding(

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 TreasuryPosition _p(
   String id,
@@ -165,6 +166,7 @@ void main() {
       expect(find.text('86,400.00 د.ل'), findsOneWidget);
       expect(find.text('\$12,000.00'), findsOneWidget);
       expect(find.text('الصحراء'), findsOneWidget);
+      await snap(tester, 'treasury');
     });
 
     testWidgets('an account without a cost asks for the opening cost',

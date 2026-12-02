@@ -103,7 +103,7 @@ class LydMethodSelector extends StatelessWidget {
           children: [
             Text(
               sell ? 'استلام الدينار' : 'دفع الدينار',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: AppColors.textMid,
                 fontWeight: FontWeight.w500,
@@ -172,7 +172,7 @@ class LydMethodSelector extends StatelessWidget {
                 ),
               if (partial) const SizedBox(width: 8),
               if (!partial)
-                const Padding(
+                Padding(
                   padding: EdgeInsetsDirectional.only(end: 12),
                   child: Text(
                     'الدفتر',
@@ -203,7 +203,7 @@ class LydMethodSelector extends StatelessWidget {
                 ? 'يبقى على العميل: ${formatMoney(rest)} د.ل'
                 : 'يبقى علينا للبائع: ${formatMoney(rest)} د.ل',
             key: const ValueKey('lyd-on-credit'),
-            style: const TextStyle(fontSize: 12, color: AppColors.warning),
+            style: TextStyle(fontSize: 12, color: AppColors.warning),
           ),
         ],
       ],

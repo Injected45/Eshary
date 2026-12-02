@@ -98,7 +98,7 @@ class _UpdateScreen extends ConsumerWidget {
             color: AppColors.accent.withValues(alpha: 0.18),
             border: Border.all(color: AppColors.glassBorderStrong),
           ),
-          child: const FaIcon(
+          child: FaIcon(
             FontAwesomeIcons.cloudArrowDown,
             size: 26,
             color: AppColors.accent,
@@ -109,7 +109,7 @@ class _UpdateScreen extends ConsumerWidget {
           mandatory ? 'تحديث إلزامي' : 'يتوفر تحديث جديد',
           key: const ValueKey('update-title'),
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textHigh,
             fontSize: 20,
             fontWeight: FontWeight.w800,
@@ -124,7 +124,7 @@ class _UpdateScreen extends ConsumerWidget {
               : 'صدر إصدار جديد من إشاري'
                   '${release == null ? '' : ' (${release.versionName})'}.',
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textMid,
             fontSize: 14,
             height: 1.6,
@@ -142,7 +142,7 @@ class _UpdateScreen extends ConsumerWidget {
             ),
             child: Text(
               notes,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textHigh,
                 fontSize: 13,
                 height: 1.6,
@@ -213,12 +213,12 @@ class _UpdateScreen extends ConsumerWidget {
                 : 'جارٍ تنزيل التحديث… ${(state.progress * 100).round()}%',
             key: const ValueKey('update-status'),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textMid, fontSize: 13),
+            style: TextStyle(color: AppColors.textMid, fontSize: 13),
           ),
         ];
       case UpdatePhase.needsPermission:
         return [
-          const Text(
+          Text(
             'لإكمال التحديث اسمح لإشاري بتثبيت التطبيقات: اضغط «فتح الإعدادات» '
             'ثم فعّل «السماح من هذا المصدر» وارجع إلى التطبيق.',
             key: ValueKey('update-status'),
@@ -239,7 +239,7 @@ class _UpdateScreen extends ConsumerWidget {
         ];
       case UpdatePhase.ready:
         return [
-          const Text(
+          Text(
             'تم تنزيل التحديث والتحقق منه. اضغط «تثبيت» ثم افتح إشاري من جديد '
             'بعد انتهاء التثبيت. إن ظهرت رسالة حماية Google Play فاضغط فيها '
             '«تثبيت» (Install).',
@@ -265,7 +265,7 @@ class _UpdateScreen extends ConsumerWidget {
             state.error ?? 'تعذّر إكمال التحديث.',
             key: const ValueKey('update-status'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.negative,
               fontSize: 13,
               height: 1.6,

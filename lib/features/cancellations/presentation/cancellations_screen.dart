@@ -225,7 +225,7 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       count == null || count == 0 ? text : '$text ($count)',
-      style: const TextStyle(
+      style: TextStyle(
         color: AppColors.cancelled,
         fontSize: 15,
         fontWeight: FontWeight.w800,
@@ -245,7 +245,7 @@ class _Empty extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: AppColors.textLow, fontSize: 13),
+        style: TextStyle(color: AppColors.textLow, fontSize: 13),
       ),
     );
   }
@@ -280,7 +280,7 @@ class _CardHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.cancelled,
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
@@ -320,7 +320,7 @@ class _Line extends StatelessWidget {
             width: 110,
             child: Text(
               label,
-              style: const TextStyle(color: AppColors.textLow, fontSize: 12),
+              style: TextStyle(color: AppColors.textLow, fontSize: 12),
             ),
           ),
           Expanded(

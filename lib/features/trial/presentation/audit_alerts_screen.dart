@@ -114,7 +114,7 @@ class AuditAlertsScreen extends ConsumerWidget {
         ),
         data: (rows) => rows.isEmpty
             ? ListView(
-                children: const [
+                children: [
                   SizedBox(height: 40),
                   Center(
                     child: Text(
@@ -142,7 +142,7 @@ class AuditAlertsScreen extends ConsumerWidget {
                       children: [
                         Text(
                           title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textHigh,
                             fontWeight: FontWeight.w700,
                           ),
@@ -150,7 +150,7 @@ class AuditAlertsScreen extends ConsumerWidget {
                         if (body.isNotEmpty)
                           Text(
                             body,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textMid,
                               fontSize: 12.5,
                             ),
@@ -158,7 +158,7 @@ class AuditAlertsScreen extends ConsumerWidget {
                         if (at != null)
                           Text(
                             formatTripoli(DateTime.parse(at)),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textLow,
                               fontSize: 11,
                             ),

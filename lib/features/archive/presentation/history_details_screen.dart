@@ -109,7 +109,7 @@ class _HistoryDetailsScreenState extends ConsumerState<HistoryDetailsScreen> {
     if (archivedAsync.hasError) {
       return Center(
         child: Text('${archivedAsync.error}',
-            style: const TextStyle(color: AppColors.negative)),
+            style: TextStyle(color: AppColors.negative)),
       );
     }
     final all = archivedAsync.value ?? const <CurrencyBuy>[];
@@ -158,13 +158,13 @@ class _HistoryDetailsScreenState extends ConsumerState<HistoryDetailsScreen> {
     if (dailyAsync.hasError) {
       return Center(
         child: Text('${dailyAsync.error}',
-            style: const TextStyle(color: AppColors.negative)),
+            style: TextStyle(color: AppColors.negative)),
       );
     }
     if (archivedAsync.hasError) {
       return Center(
         child: Text('${archivedAsync.error}',
-            style: const TextStyle(color: AppColors.negative)),
+            style: TextStyle(color: AppColors.negative)),
       );
     }
     final all = <Transfer>[
@@ -232,7 +232,7 @@ class _HistoryDetailsScreenState extends ConsumerState<HistoryDetailsScreen> {
         ),
         const SizedBox(height: 8),
         if (rows.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
             child: Center(
               child: Text(
@@ -538,7 +538,7 @@ class _SummaryCard extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 12,
                     ),
@@ -555,7 +555,7 @@ class _SummaryCard extends StatelessWidget {
                 ],
               ),
             ),
-            const VerticalDivider(
+            VerticalDivider(
               color: AppColors.glassBorder,
               width: 1,
               thickness: 1,
@@ -563,7 +563,7 @@ class _SummaryCard extends StatelessWidget {
             Expanded(
               child: Column(
                 children: [
-                  const Text(
+                  Text(
                     'عدد العمليات',
                     style: TextStyle(
                       color: AppColors.textLow,
@@ -573,14 +573,14 @@ class _SummaryCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   RichText(
                     text: TextSpan(
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontWeight: FontWeight.w700,
                         fontSize: 18,
                       ),
                       children: [
                         TextSpan(text: '$count '),
-                        const TextSpan(
+                        TextSpan(
                           text: 'عملية',
                           style: TextStyle(
                             color: AppColors.textMid,
@@ -657,7 +657,7 @@ class _FilterSortRow extends StatelessWidget {
             child: Row(children: [
               Text(
                 newestFirst ? 'الأحدث أولاً' : 'الأقدم أولاً',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textHigh,
                   fontSize: 13,
                 ),
@@ -686,7 +686,7 @@ class _ColumnHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
-        children: const [
+        children: [
           SizedBox(
             width: 40,
             child: Text(
@@ -787,7 +787,7 @@ class _RecordRow extends StatelessWidget {
                     ),
                     child: Text(
                       '$index',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
@@ -815,7 +815,7 @@ class _RecordRow extends StatelessWidget {
                         Text(
                           df.format(date),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textHigh,
                             fontSize: 13,
                           ),
@@ -823,7 +823,7 @@ class _RecordRow extends StatelessWidget {
                         Text(
                           tf.format(date),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textLow,
                             fontSize: 11,
                           ),
@@ -938,7 +938,7 @@ class _BuyDetailDialog extends ConsumerWidget {
                 child: Text(
                   'التاريخ والوقت : ${dateTime.format(row.archivedAt ?? row.createdAt)}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textMid,
                   ),
@@ -1039,7 +1039,7 @@ class _TransferDetailDialog extends ConsumerWidget {
                 child: Text(
                   'التاريخ والوقت : ${dateTime.format(row.archivedAt ?? row.createdAt)}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textMid,
                   ),
@@ -1120,7 +1120,7 @@ class _DetailDialogHeader extends StatelessWidget {
           child: Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w700,
               color: AppColors.textHigh,
@@ -1181,7 +1181,7 @@ class _DetailDialogSection extends StatelessWidget {
           const SizedBox(height: 6),
           for (var i = 0; i < rows.length; i++) ...[
             if (i > 0)
-              const Divider(
+              Divider(
                 color: AppColors.glassBorder,
                 height: 1,
                 thickness: 1,

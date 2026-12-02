@@ -55,7 +55,7 @@ class OperationCancelBar extends ConsumerWidget {
       return OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.cancelled,
-          side: const BorderSide(color: AppColors.cancelled),
+          side: BorderSide(color: AppColors.cancelled),
           minimumSize: const Size.fromHeight(46),
         ),
         icon: const Icon(Icons.undo_rounded, size: 18),
@@ -122,7 +122,7 @@ class _Banner extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.cancelled,
           fontSize: 13,
           fontWeight: FontWeight.w700,

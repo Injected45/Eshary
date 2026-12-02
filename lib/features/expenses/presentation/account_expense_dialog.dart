@@ -193,13 +193,13 @@ class _AccountExpenseDialogState extends ConsumerState<AccountExpenseDialog> {
               children: [
                 Row(
                   children: [
-                    const FaIcon(
+                    FaIcon(
                       FontAwesomeIcons.fileInvoiceDollar,
                       size: 18,
                       color: AppColors.negative,
                     ),
                     const SizedBox(width: 10),
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'خصم عمولة',
                         style: TextStyle(
@@ -219,7 +219,7 @@ class _AccountExpenseDialogState extends ConsumerState<AccountExpenseDialog> {
                 const SizedBox(height: 6),
                 Text(
                   widget.accountName,
-                  style: const TextStyle(color: AppColors.textMid),
+                  style: TextStyle(color: AppColors.textMid),
                 ),
                 Text(
                   code.isEmpty
@@ -227,7 +227,7 @@ class _AccountExpenseDialogState extends ConsumerState<AccountExpenseDialog> {
                       : 'كود حسابنا: $code · الرصيد: \$${formatMoney(ex.balance)}',
                   key: const ValueKey('expense-balance'),
                   style:
-                      const TextStyle(color: AppColors.textLow, fontSize: 12),
+                      TextStyle(color: AppColors.textLow, fontSize: 12),
                 ),
                 // the book the dollars leave (0093), when the database has books
                 ...() {
@@ -299,7 +299,7 @@ class _AccountExpenseDialogState extends ConsumerState<AccountExpenseDialog> {
                   Text(
                     _error!,
                     key: const ValueKey('expense-error'),
-                    style: const TextStyle(color: AppColors.negative),
+                    style: TextStyle(color: AppColors.negative),
                   ),
                 ],
                 const SizedBox(height: 14),
@@ -314,7 +314,7 @@ class _AccountExpenseDialogState extends ConsumerState<AccountExpenseDialog> {
                 ),
                 if (today.isNotEmpty) ...[
                   const SizedBox(height: 18),
-                  const Text(
+                  Text(
                     'عمولات اليوم على هذا الحساب',
                     style: TextStyle(
                       color: AppColors.textMid,
@@ -381,7 +381,7 @@ class _ExpenseTile extends StatelessWidget {
                 ),
                 Text(
                   '${e.label} · $time',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 11,
                   ),
@@ -487,7 +487,7 @@ class _CancelExpenseDialogState extends ConsumerState<_CancelExpenseDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'إلغاء العمولة',
                 style: TextStyle(
                   fontSize: 17,
@@ -499,7 +499,7 @@ class _CancelExpenseDialogState extends ConsumerState<_CancelExpenseDialog> {
               Text(
                 '\$${formatMoney(e.amount)} — ${e.label}\n'
                 'يعود المبلغ إلى رصيد الحساب.',
-                style: const TextStyle(color: AppColors.textMid, fontSize: 13),
+                style: TextStyle(color: AppColors.textMid, fontSize: 13),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -515,7 +515,7 @@ class _CancelExpenseDialogState extends ConsumerState<_CancelExpenseDialog> {
                 Text(
                   _error!,
                   key: const ValueKey('cancel-expense-error'),
-                  style: const TextStyle(color: AppColors.negative),
+                  style: TextStyle(color: AppColors.negative),
                 ),
               ],
               const SizedBox(height: 14),

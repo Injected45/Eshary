@@ -165,7 +165,7 @@ class SettingsScreen extends ConsumerWidget {
                 'يحذف العمليات المسجلة (الحوالات والمشتريات) فقط — لا يحذف الشركات وشركات الصرافة والعملاء',
             onTap: () => _confirmAndWipeEntries(context, ref),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
               'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -294,7 +294,7 @@ Future<String?> _showWipeConfirmDialog(
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textHigh,
@@ -304,13 +304,13 @@ Future<String?> _showWipeConfirmDialog(
                   Text(
                     body,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 13,
                     ),
                   ),
                   const SizedBox(height: 14),
-                  const Text(
+                  Text(
                     'للتأكيد اكتب: احذف',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -475,13 +475,13 @@ class _AppLockRow extends ConsumerWidget {
       child: SwitchListTile(
         key: const ValueKey('app-lock-switch'),
         contentPadding: EdgeInsets.zero,
-        secondary: const FaIcon(
+        secondary: FaIcon(
           FontAwesomeIcons.fingerprint,
           size: 18,
           color: AppColors.accent,
         ),
         title: const Text('القفل بالبصمة'),
-        subtitle: const Text(
+        subtitle: Text(
           'يُطلب عند فتح التطبيق وبعد دقيقة في الخلفية',
           style: TextStyle(fontSize: 11.5, color: AppColors.textLow),
         ),
@@ -524,13 +524,13 @@ class _SecureScreenRow extends ConsumerWidget {
       child: SwitchListTile(
         key: const ValueKey('secure-screen-switch'),
         contentPadding: EdgeInsets.zero,
-        secondary: const FaIcon(
+        secondary: FaIcon(
           FontAwesomeIcons.eyeSlash,
           size: 18,
           color: AppColors.accent,
         ),
         title: const Text('منع لقطات الشاشة'),
-        subtitle: const Text(
+        subtitle: Text(
           'يحمي أرقامك من التصوير ويخفي التطبيق في قائمة التطبيقات الأخيرة',
           style: TextStyle(fontSize: 11.5, color: AppColors.textLow),
         ),
@@ -541,9 +541,8 @@ class _SecureScreenRow extends ConsumerWidget {
   }
 }
 
-/// "شكل التطبيق": two shades of dark. The current one (deep OLED black) and a
-/// softer navy that is easier on the eye in daylight. Nothing else changes;
-/// the glass bars and panels adapt by themselves.
+/// "شكل التطبيق": light (white, the default), dark (the original deep OLED
+/// black) or navy (a softer dark). The whole app repaints in place.
 class _VisualModeRow extends ConsumerWidget {
   const _VisualModeRow();
 
@@ -557,13 +556,13 @@ class _VisualModeRow extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.palette,
                 size: 18,
                 color: AppColors.accent,
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'شكل التطبيق',
                   style: TextStyle(
@@ -580,9 +579,22 @@ class _VisualModeRow extends ConsumerWidget {
             children: [
               Expanded(
                 child: _ModeChoice(
+                  key: const ValueKey('visual-mode-light'),
+                  label: 'فاتح',
+                  // each swatch shows its own mode, whatever the current one
+                  swatch: LightColors.bgPanel,
+                  selected: mode == AppVisualMode.light,
+                  onTap: () => ref
+                      .read(visualModeProvider.notifier)
+                      .set(AppVisualMode.light),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _ModeChoice(
                   key: const ValueKey('visual-mode-deep'),
                   label: 'داكن',
-                  swatch: AppColors.bgDeep,
+                  swatch: DarkColors.bgDeep,
                   selected: mode == AppVisualMode.deep,
                   onTap: () => ref
                       .read(visualModeProvider.notifier)
@@ -593,8 +605,8 @@ class _VisualModeRow extends ConsumerWidget {
               Expanded(
                 child: _ModeChoice(
                   key: const ValueKey('visual-mode-calm'),
-                  label: 'عادي',
-                  swatch: AppColors.bgCalm,
+                  label: 'كحلي',
+                  swatch: DarkColors.bgCalm,
                   selected: mode == AppVisualMode.calm,
                   onTap: () => ref
                       .read(visualModeProvider.notifier)
@@ -661,7 +673,7 @@ class _ModeChoice extends StatelessWidget {
               ),
             ),
             if (selected)
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.check,
                 size: 13,
                 color: AppColors.accent,
@@ -717,7 +729,7 @@ class _SettingsRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -743,7 +755,7 @@ class _SettingsRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 14,
                 color: AppColors.textLow,
@@ -800,7 +812,7 @@ class _DestructiveSettingsRow extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.negative,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -809,7 +821,7 @@ class _DestructiveSettingsRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),
@@ -817,7 +829,7 @@ class _DestructiveSettingsRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 14,
                 color: AppColors.textLow,

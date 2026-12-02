@@ -213,7 +213,7 @@ class _CancelOperationDialogState extends ConsumerState<CancelOperationDialog> {
               children: [
                 Text(
                   widget.asEmployee ? 'طلب إلغاء عملية' : 'إلغاء عملية',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.cancelled,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -233,7 +233,7 @@ class _CancelOperationDialogState extends ConsumerState<CancelOperationDialog> {
                     '${operationKindLabel(widget.kind)} بقيمة '
                     '\$${formatMoney(widget.amount)}'
                     '${party.isEmpty ? '' : '\n${isOut ? 'المستفيد' : 'العميل'}: $party'}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textHigh,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -249,7 +249,7 @@ class _CancelOperationDialogState extends ConsumerState<CancelOperationDialog> {
                       : 'لن تُحذف العملية؛ يُسجَّل قيد عكسي يعيد الرصيد كما كان، '
                           'ويُحفظ الإلغاء في كشف الإلغاءات باسمك والسبب. '
                           'لا يمكن التراجع عن الإلغاء.',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 12,
                     height: 1.5,
@@ -293,7 +293,7 @@ class _CancelOperationDialogState extends ConsumerState<CancelOperationDialog> {
                   const SizedBox(height: 10),
                   Text(
                     _error!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.negative,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

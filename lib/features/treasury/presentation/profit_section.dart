@@ -61,7 +61,7 @@ class _ProfitSectionState extends ConsumerState<ProfitSection> {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Padding(
                 padding: EdgeInsetsDirectional.only(start: 4, bottom: 8),
                 child: Text(
@@ -115,7 +115,7 @@ class _ProfitSectionState extends ConsumerState<ProfitSection> {
           error: (e, _) => Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
           data: (rows) => ProfitCard(rows: rows),
         ),
@@ -134,7 +134,7 @@ class ProfitCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = ProfitTotals.of(rows);
     if (rows.isEmpty) {
-      return const GlassCard(
+      return GlassCard(
         child: Text(
           'لا عمليات في هذه الفترة',
           textAlign: TextAlign.center,
@@ -148,7 +148,7 @@ class ProfitCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'صافي الربح',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: AppColors.textMid),
@@ -170,7 +170,7 @@ class ProfitCard extends StatelessWidget {
             Text(
               'هامش ${t.marginPercent!.toStringAsFixed(2)}% على التكلفة',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+              style: TextStyle(fontSize: 12, color: AppColors.textLow),
             ),
           const SizedBox(height: 12),
           const _Heading('البيع'),
@@ -202,7 +202,7 @@ class ProfitCard extends StatelessWidget {
               'بلا سعر أو بلا تكلفة: لم يدخل في الربح.',
               key: const ValueKey('profit-unpriced'),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.warning),
+              style: TextStyle(fontSize: 12, color: AppColors.warning),
             ),
           ],
           if (rows.length > 1) ...[
@@ -231,7 +231,7 @@ class _Heading extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 4),
         child: Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w700,
             color: AppColors.accent,
@@ -255,7 +255,7 @@ class _Row extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+              style: TextStyle(fontSize: 12, color: AppColors.textMid),
             ),
           ),
           const SizedBox(width: 12),

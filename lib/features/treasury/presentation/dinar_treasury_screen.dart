@@ -103,7 +103,7 @@ class _DinarTreasuryScreenState extends ConsumerState<DinarTreasuryScreen> {
           child: Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ),
         data: (s) => ListView(
@@ -290,7 +290,7 @@ class _OpeningCardState extends State<_OpeningCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'افتتاح خزينة الدينار',
             style: TextStyle(
               fontSize: 16,
@@ -299,7 +299,7 @@ class _OpeningCardState extends State<_OpeningCard> {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'اكتب ما في الصندوق وما في المصرف الآن بالدينار. من هذه اللحظة '
             'يضيف كل بيع ما قبضته من دينار، ويخصم كل شراء ما دفعته، حسب '
             'طريقة الدفع (نقدًا أو مصرفي). يُفتح مرة واحدة.',
@@ -367,7 +367,7 @@ class _BalancesCard extends StatelessWidget {
       key: const ValueKey('lyd-balances'),
       child: Column(
         children: [
-          const Text(
+          Text(
             'المجموع',
             style: TextStyle(fontSize: 13, color: AppColors.textMid),
           ),
@@ -376,7 +376,7 @@ class _BalancesCard extends StatelessWidget {
             child: Text(
               _lyd(summary.total),
               key: const ValueKey('lyd-total'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
                 color: AppColors.accent,
@@ -473,7 +473,7 @@ class _MovementTile extends StatelessWidget {
                 children: [
                   Text(
                     m.label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: AppColors.textHigh,
                     ),
@@ -484,7 +484,7 @@ class _MovementTile extends StatelessWidget {
                       if ((m.note ?? '').isNotEmpty) m.note!,
                     ].join(' · '),
                     style:
-                        const TextStyle(fontSize: 11, color: AppColors.textLow),
+                        TextStyle(fontSize: 11, color: AppColors.textLow),
                   ),
                 ],
               ),
@@ -522,7 +522,7 @@ class _CountTile extends StatelessWidget {
                   child: Text(
                     _when.format(c.createdAt),
                     style:
-                        const TextStyle(fontSize: 11, color: AppColors.textLow),
+                        TextStyle(fontSize: 11, color: AppColors.textLow),
                   ),
                 ),
                 Text(
@@ -540,7 +540,7 @@ class _CountTile extends StatelessWidget {
             Text(
               'المتوقع ${_lyd(c.expected)} · المعدود ${_lyd(c.counted)}'
               '${d != 0 && !c.posted ? ' · لم يُرحَّل الفرق' : ''}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+              style: TextStyle(fontSize: 12, color: AppColors.textMid),
             ),
           ],
         ),
@@ -829,14 +829,14 @@ class _Figure extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(fontSize: 11, color: AppColors.textLow),
+          style: TextStyle(fontSize: 11, color: AppColors.textLow),
         ),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
             value,
             key: ValueKey(valueKey),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: AppColors.textHigh,
@@ -863,7 +863,7 @@ class _Row extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+              style: TextStyle(fontSize: 12, color: AppColors.textMid),
             ),
           ),
           const SizedBox(width: 12),
@@ -892,7 +892,7 @@ class _Title extends StatelessWidget {
         padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
         child: Text(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w800,
             color: AppColors.textHigh,

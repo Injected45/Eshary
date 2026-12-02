@@ -90,7 +90,7 @@ class ExchangeCompaniesScreen extends ConsumerWidget {
                     canDelete: usage?[ec.name]?.unused ?? false,
                   ),
                 ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Text(
                   'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -135,7 +135,7 @@ class _KindHeader extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.accent,
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -144,7 +144,7 @@ class _KindHeader extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 11,
                   ),
@@ -174,7 +174,7 @@ class _EmptyKind extends StatelessWidget {
         child: Center(
           child: Text(
             text,
-            style: const TextStyle(color: AppColors.textLow, fontSize: 13),
+            style: TextStyle(color: AppColors.textLow, fontSize: 13),
           ),
         ),
       );
@@ -194,7 +194,7 @@ class _ExchangeCompanyTile extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         children: [
-          const FaIcon(
+          FaIcon(
             FontAwesomeIcons.building,
             size: 16,
             color: AppColors.accent,
@@ -203,7 +203,7 @@ class _ExchangeCompanyTile extends ConsumerWidget {
           Expanded(
             child: Text(
               item.name,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textHigh,
@@ -227,7 +227,7 @@ class _ExchangeCompanyTile extends ConsumerWidget {
             IconButton(
               key: ValueKey('company-delete-${item.id}'),
               tooltip: 'حذف',
-              icon: const FaIcon(
+              icon: FaIcon(
                 FontAwesomeIcons.trash,
                 size: 14,
                 color: AppColors.negative,
@@ -253,7 +253,7 @@ class _ExchangeCompanyTile extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'حذف شركة الصرافة؟',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -447,7 +447,7 @@ class AddExchangeCompanyDialogState
                           : (widget.kind == kExchangeCompanyClient
                               ? 'إضافة شركة عميل'
                               : 'إضافة شركة صرافة'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,
@@ -518,7 +518,7 @@ class AddExchangeCompanyDialogState
                   ),
                   child: Text(
                     _error!,
-                    style: const TextStyle(color: AppColors.negative),
+                    style: TextStyle(color: AppColors.negative),
                   ),
                 ),
               ],

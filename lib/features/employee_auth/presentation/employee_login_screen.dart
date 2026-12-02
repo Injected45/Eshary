@@ -152,7 +152,7 @@ class _EmployeeLoginScreenState extends ConsumerState<EmployeeLoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Center(
+                          Center(
                             child: FaIcon(
                               FontAwesomeIcons.userTie,
                               size: 28,
@@ -160,7 +160,7 @@ class _EmployeeLoginScreenState extends ConsumerState<EmployeeLoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 14),
-                          const Text(
+                          Text(
                             'تسجيل دخول موظف',
                             textAlign: TextAlign.center,
                             style: TextStyle(
@@ -170,7 +170,7 @@ class _EmployeeLoginScreenState extends ConsumerState<EmployeeLoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          const Text(
+                          Text(
                             'ادخل بكود الدخول المؤقت الذي زوّدك به المدير، '
                             'أو امسح الـ QR الذي أصدره لك.',
                             textAlign: TextAlign.center,
@@ -211,7 +211,7 @@ class _EmployeeLoginScreenState extends ConsumerState<EmployeeLoginScreen> {
                             TextField(
                               controller: _phone,
                               keyboardType: TextInputType.phone,
-                              decoration: const InputDecoration(
+                              decoration: InputDecoration(
                                 labelText: 'رقم الهاتف',
                                 hintText: '09XXXXXXXX',
                                 prefixIcon:
@@ -267,7 +267,7 @@ class _EmployeeLoginScreenState extends ConsumerState<EmployeeLoginScreen> {
                               child: Text(
                                 _error!,
                                 style:
-                                    const TextStyle(color: AppColors.negative),
+                                    TextStyle(color: AppColors.negative),
                               ),
                             ),
                           ],

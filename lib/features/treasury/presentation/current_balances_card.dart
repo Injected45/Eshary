@@ -54,7 +54,7 @@ class CurrentBalancesCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'الأرصدة الآن',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -155,7 +155,7 @@ class _Cell extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+            style: TextStyle(fontSize: 12, color: AppColors.textMid),
           ),
           const SizedBox(height: 4),
           FittedBox(
@@ -163,7 +163,7 @@ class _Cell extends StatelessWidget {
             child: Text(
               value,
               textDirection: TextDirection.ltr,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textHigh,
@@ -176,7 +176,7 @@ class _Cell extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 sub!,
-                style: const TextStyle(fontSize: 11, color: AppColors.textLow),
+                style: TextStyle(fontSize: 11, color: AppColors.textLow),
               ),
             ),
           ],

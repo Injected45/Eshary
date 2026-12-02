@@ -267,7 +267,7 @@ class _TrialRequestsScreenState extends ConsumerState<TrialRequestsScreen> {
                         child: Text(
                           friendlyError(e),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: AppColors.textHigh),
+                          style: TextStyle(color: AppColors.textHigh),
                         ),
                       ),
                     ],
@@ -293,7 +293,7 @@ class _TrialRequestsScreenState extends ConsumerState<TrialRequestsScreen> {
                                   ? 'لا توجد طلبات تنتظر قرارك ✓'
                                   : 'لا توجد طلبات',
                               key: const ValueKey('requests-empty'),
-                              style: const TextStyle(color: AppColors.textLow),
+                              style: TextStyle(color: AppColors.textLow),
                             ),
                           ),
                         ],
@@ -345,7 +345,7 @@ class _Kpis extends StatelessWidget {
             children: [
               Text(
                 v,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textHigh,
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
@@ -355,7 +355,7 @@ class _Kpis extends StatelessWidget {
                 k,
                 textAlign: TextAlign.center,
                 style:
-                    const TextStyle(color: AppColors.textLow, fontSize: 10.5),
+                    TextStyle(color: AppColors.textLow, fontSize: 10.5),
               ),
             ],
           ),
@@ -450,7 +450,7 @@ class _RequestCard extends StatelessWidget {
                 child: Text(
                   r.businessName,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
@@ -459,18 +459,18 @@ class _RequestCard extends StatelessWidget {
               ),
               Text(
                 _ago(r.requestedAt),
-                style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+                style: TextStyle(color: AppColors.textLow, fontSize: 11),
               ),
             ],
           ),
           Text(
             r.managerName,
-            style: const TextStyle(color: AppColors.textMid, fontSize: 13),
+            style: TextStyle(color: AppColors.textMid, fontSize: 13),
           ),
           const SizedBox(height: 4),
           Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.whatsapp,
                 size: 13,
                 color: AppColors.positive,
@@ -479,7 +479,7 @@ class _RequestCard extends StatelessWidget {
               Text(
                 r.phone,
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(color: AppColors.textMid, fontSize: 13),
+                style: TextStyle(color: AppColors.textMid, fontSize: 13),
               ),
             ],
           ),
@@ -504,7 +504,7 @@ class _RequestCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 'ملاحظتك: ${r.reviewNote}',
-                style: const TextStyle(color: AppColors.textMid, fontSize: 12),
+                style: TextStyle(color: AppColors.textMid, fontSize: 12),
               ),
             ),
           if (open || approved) ...[
@@ -544,7 +544,7 @@ class _RequestCard extends StatelessWidget {
                 ],
                 PopupMenuButton<String>(
                   key: const ValueKey('request-menu'),
-                  icon: const FaIcon(
+                  icon: FaIcon(
                     FontAwesomeIcons.ellipsisVertical,
                     size: 16,
                     color: AppColors.textLow,
@@ -557,7 +557,7 @@ class _RequestCard extends StatelessWidget {
                     }
                   },
                   itemBuilder: (_) => [
-                    if (open) ...const [
+                    if (open) ...[
                       PopupMenuItem(
                         value: 'request_info',
                         child: Text('طلب معلومات'),

@@ -119,7 +119,7 @@ class _EmployeeQrScanScreenState extends ConsumerState<EmployeeQrScanScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Center(
+                Center(
                   child: FaIcon(
                     FontAwesomeIcons.userCheck,
                     size: 28,
@@ -127,7 +127,7 @@ class _EmployeeQrScanScreenState extends ConsumerState<EmployeeQrScanScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'تأكيد الدخول',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -140,7 +140,7 @@ class _EmployeeQrScanScreenState extends ConsumerState<EmployeeQrScanScreen> {
                 Text(
                   preview.employeeName,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textHigh,
@@ -150,14 +150,14 @@ class _EmployeeQrScanScreenState extends ConsumerState<EmployeeQrScanScreen> {
                 Text(
                   preview.phoneNumber,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     color: AppColors.textLow,
                     fontFamily: 'monospace',
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'سيتم ربط هذا الجهاز بحساب الموظف أعلاه.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textLow, fontSize: 12),

@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/env.dart';
 import 'core/router.dart';
+import 'core/supabase_provider.dart';
 import 'core/theme.dart';
 import 'features/app_update/presentation/update_gate.dart';
 import 'features/trial/presentation/subscription_banner.dart';
@@ -20,17 +21,11 @@ import 'shared/cache.dart';
 import 'shared/liquid_background.dart';
 import 'shared/screen_security.dart';
 import 'shared/logger.dart';
+import 'shared/visual_mode.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF020617),
-      systemNavigationBarIconBrightness: Brightness.light,
-    ),
-  );
+  SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());
 
   if (!Env.isConfigured) {
     runApp(const _MissingConfigApp());
@@ -42,6 +37,13 @@ Future<void> main() async {
     anonKey: Env.supabaseAnonKey,
   );
   final prefs = await SharedPreferences.getInstance();
+  // the saved light / dark mode BEFORE the first frame (it would flash);
+  // dark before signing in (see lightPaletteFor)
+  applySavedVisualMode(
+    prefs,
+    signedIn: Supabase.instance.client.auth.currentSession != null,
+  );
+  SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());
   AppLogger.init(prefs);
   // Whenever a session ends (sign-out, a deleted or blocked account, an expired
   // refresh), what the phone remembered about that person goes with it.
@@ -95,9 +97,38 @@ class _EsharyAppState extends ConsumerState<EsharyApp> {
     });
   }
 
+  /// Repaints EVERY screen in place after the light / dark mode changed:
+  /// the colours are plain statics (see applyAppPalette), so a widget only
+  /// shows the new ones when it builds again. Marking every element dirty
+  /// keeps where the user is and what they typed (a remount would not).
+  void _repaintAll() {
+    void mark(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(mark);
+    }
+
+    (context as Element).visitChildren(mark);
+  }
+
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
+    // the palette follows the chosen mode and the session (dark before
+    // signing in): applied here, OUTSIDE a build, then every screen repaints
+    void follow() {
+      final light = lightPaletteFor(
+        ref.read(visualModeProvider),
+        signedIn: ref.read(currentSessionProvider) != null,
+      );
+      if (light == AppColors.isLight) return;
+      applyAppPalette(light: light);
+      SystemChrome.setSystemUIOverlayStyle(systemBarsStyle());
+      setState(() {}); // the theme
+      _repaintAll(); // every screen
+    }
+
+    ref.listen(visualModeProvider, (_, __) => follow());
+    ref.listen(currentSessionProvider, (_, __) => follow());
 
     // Force-logout when an admin blocks this user. Acts only when:
     //  - there is a current session (otherwise nothing to sign out),
@@ -124,7 +155,6 @@ class _EsharyAppState extends ConsumerState<EsharyApp> {
       title: 'شركة الرحالة',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      themeMode: ThemeMode.dark,
       routerConfig: router,
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],

@@ -76,7 +76,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Center(
+          Center(
             child: FaIcon(
               FontAwesomeIcons.rocket,
               size: 28,
@@ -84,7 +84,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'ابدأ تجربتك',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -94,7 +94,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'أرسل طلبك وستراجعه الإدارة. لا يُنشأ حساب ولا تبدأ التجربة قبل الموافقة وتأكيد رقمك برمز واتساب.',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -109,7 +109,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
             controller: _manager,
             enabled: !_busy,
             maxLength: 80,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'اسم المدير',
               counterText: '',
               prefixIcon: Icon(Icons.person, color: AppColors.textLow),
@@ -121,7 +121,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
             controller: _business,
             enabled: !_busy,
             maxLength: 120,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'اسم الشركة أو النشاط',
               counterText: '',
               prefixIcon: Icon(Icons.business, color: AppColors.textLow),
@@ -140,7 +140,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
                 _busy ? null : (v) => setState(() => _consent = v == true),
             controlAffinity: ListTileControlAffinity.leading,
             contentPadding: EdgeInsets.zero,
-            title: const Text(
+            title: Text(
               'أوافق على شروط الاستخدام وسياسة الخصوصية، وعلى أن تتواصل معي الإدارة عبر واتساب بخصوص طلبي.',
               style: TextStyle(fontSize: 12.5, color: AppColors.textMid),
             ),
@@ -150,7 +150,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
               TextButton(
                 key: const ValueKey('trial-terms'),
                 onPressed: () => context.push('/terms'),
-                child: const Text(
+                child: Text(
                   'اقرأ شروط الاستخدام',
                   style: TextStyle(fontSize: 12, color: AppColors.accent),
                 ),
@@ -158,7 +158,7 @@ class _TrialRequestScreenState extends ConsumerState<TrialRequestScreen> {
               TextButton(
                 key: const ValueKey('trial-privacy'),
                 onPressed: () => context.push('/privacy'),
-                child: const Text(
+                child: Text(
                   'اقرأ سياسة الخصوصية',
                   style: TextStyle(fontSize: 12, color: AppColors.accent),
                 ),

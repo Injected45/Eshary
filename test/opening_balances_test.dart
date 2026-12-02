@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 // «رصيد أول المدة» (0094). 1.0.14 kept its dinar part loading for ever: the
 // summary was asked with a range ending at "now", a new provider key on
@@ -174,6 +175,7 @@ void main() {
     expect(find.text('حفظ رصيد أول المدة'), findsNWidgets(2));
     // the used book shows what it holds instead of fields
     expect(find.textContaining('\$100.00 ×'), findsOneWidget);
+    await snap(tester, 'opening');
   });
 
   testWidgets('the treasury shows the opening balances before any operation',

@@ -121,7 +121,7 @@ class _AddBranchDialogState extends ConsumerState<AddBranchDialog> {
                   Expanded(
                     child: Text(
                       _isEdit ? 'تعديل فرع' : 'إضافة فرع جديد',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,

@@ -132,7 +132,7 @@ class _StatTile extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textHigh,
@@ -144,13 +144,13 @@ class _StatTile extends StatelessWidget {
                 children: [
                   Text(
                     '$count',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       color: AppColors.textLow,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const Text(
+                  Text(
                     ' • ',
                     style: TextStyle(
                       fontSize: 10,

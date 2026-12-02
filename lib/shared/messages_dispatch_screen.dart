@@ -89,7 +89,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
+        title: Text(
           'إرسال الرسائل',
           style: TextStyle(
             fontWeight: FontWeight.w700,
@@ -120,7 +120,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
                     allOpened
                         ? 'تم فتح كل الرسائل. اضغط "تم" لإنهاء العملية.'
                         : 'تم حفظ المعاملة. أرسل الرسائل أدناه ثم اضغط "تم".',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textMid,
                       height: 1.5,
@@ -144,7 +144,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
                           i < dispatch.cardTitles.length
                               ? dispatch.cardTitles[i]
                               : 'الرسالة ${i + 1}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.accent,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -152,7 +152,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
                         ),
                       ),
                       if (dispatch.openedIndices.contains(i))
-                        const FaIcon(
+                        FaIcon(
                           FontAwesomeIcons.circleCheck,
                           color: AppColors.positive,
                           size: 16,
@@ -162,7 +162,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
                   const SizedBox(height: 8),
                   SelectableText(
                     dispatch.messages[i],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       height: 1.6,
                       color: AppColors.textHigh,
@@ -192,7 +192,7 @@ class _MessagesDispatchScreenState extends ConsumerState<MessagesDispatchScreen>
             style: FilledButton.styleFrom(
               backgroundColor:
                   allOpened ? AppColors.positive : AppColors.accent,
-              foregroundColor: Colors.black,
+              foregroundColor: AppColors.onAccent,
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
           ),

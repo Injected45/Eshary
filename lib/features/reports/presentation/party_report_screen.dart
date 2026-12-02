@@ -337,7 +337,7 @@ class _Hint extends StatelessWidget {
           child: Text(
             text,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textLow, fontSize: 13),
+            style: TextStyle(color: AppColors.textLow, fontSize: 13),
           ),
         ),
       );
@@ -364,7 +364,7 @@ class _Tile extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+              style: TextStyle(color: AppColors.textLow, fontSize: 11),
             ),
             const SizedBox(height: 6),
             FittedBox(
@@ -434,12 +434,12 @@ class _OperationsList extends StatelessWidget {
               dense: true,
               title: Text(
                 r.party,
-                style: const TextStyle(color: AppColors.textHigh, fontSize: 13),
+                style: TextStyle(color: AppColors.textHigh, fontSize: 13),
               ),
               subtitle: Text(
                 '${r.income ? 'شراء' : 'بيع'} · ${df.format(r.t)} ${tf.format(r.t)}'
                 '${r.cancelled ? ' · ملغاة' : ''}',
-                style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+                style: TextStyle(color: AppColors.textLow, fontSize: 11),
               ),
               trailing: Text(
                 '${r.income ? '+' : '-'}\$${formatMoney(r.amount)}',

@@ -248,7 +248,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 21,
             fontWeight: FontWeight.w800,
             color: AppColors.textHigh,
@@ -260,7 +260,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
           Text(
             body,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textLow,
               fontSize: 13,
               height: 1.6,
@@ -271,7 +271,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
           '${d.businessName} — ${d.managerName}\n${d.phoneMasked}',
           textAlign: TextAlign.center,
           textDirection: TextDirection.rtl,
-          style: const TextStyle(color: AppColors.textMid, fontSize: 12),
+          style: TextStyle(color: AppColors.textMid, fontSize: 12),
         ),
         if (d.status == 'pending_review' || d.status == 'needs_info') ...[
           const SizedBox(height: 10),
@@ -349,7 +349,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
           const SizedBox(height: 8),
           Text(
             note,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textHigh,
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -369,7 +369,7 @@ class _TrialFollowScreenState extends ConsumerState<TrialFollowScreen> {
           'تعذّر إرسال كود واتساب، حاول مجددًا أو تواصل مع الدعم',
         )
       else if (d.messageStatus != null)
-        const Text(
+        Text(
           'أُرسل رمز التحقق إلى واتساب. صلاحيته 5 دقائق ويُستخدم مرة واحدة.',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.textLow, fontSize: 12),

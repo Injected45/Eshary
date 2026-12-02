@@ -151,7 +151,7 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: AppColors.textMid),
+              style: TextStyle(fontSize: 13, color: AppColors.textMid),
             ),
           ),
           Flexible(
@@ -237,7 +237,7 @@ class _SplitDialogState extends State<_SplitDialog> {
               'في الحساب الآن \$${formatMoney(b.balance)}. اكتب كم منها '
               'اشتُري بدينار نقدي وتكلفته، والباقي مصرفي. يُقسَّم مرة واحدة، '
               'وبعدها يُستعمل «تحويل بين الدفترين».',
-              style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+              style: TextStyle(fontSize: 12, color: AppColors.textLow),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -275,7 +275,7 @@ class _SplitDialogState extends State<_SplitDialog> {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   _error!,
-                  style: const TextStyle(color: AppColors.negative),
+                  style: TextStyle(color: AppColors.negative),
                 ),
               ),
           ],
@@ -371,7 +371,7 @@ class _MoveDialogState extends State<_MoveDialog> {
             Text(
               'في الدفتر ${bookLabel(_from)} \$${formatMoney(src.balance)}'
               '${src.costRate == null ? '' : ' بتكلفة ${src.costRate!.toStringAsFixed(4)}'}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+              style: TextStyle(fontSize: 12, color: AppColors.textLow),
             ),
             TextField(
               key: const ValueKey('move-usd'),
@@ -395,7 +395,7 @@ class _MoveDialogState extends State<_MoveDialog> {
               decoration: const InputDecoration(labelText: 'ملاحظة (اختياري)'),
             ),
             if (_error != null)
-              Text(_error!, style: const TextStyle(color: AppColors.negative)),
+              Text(_error!, style: TextStyle(color: AppColors.negative)),
           ],
         ),
       ),

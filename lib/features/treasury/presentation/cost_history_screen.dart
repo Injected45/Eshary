@@ -38,11 +38,11 @@ class CostHistoryScreen extends ConsumerWidget {
           child: Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ),
         data: (events) => events.isEmpty
-            ? const Center(
+            ? Center(
                 child: Text(
                   'لا توجد حركات بعد',
                   style: TextStyle(color: AppColors.textLow),
@@ -83,7 +83,7 @@ class _EventCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   e.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
                     color: AppColors.textHigh,
                   ),
@@ -91,7 +91,7 @@ class _EventCard extends StatelessWidget {
               ),
               Text(
                 _fmt.format(e.createdAt),
-                style: const TextStyle(fontSize: 11, color: AppColors.textLow),
+                style: TextStyle(fontSize: 11, color: AppColors.textLow),
               ),
             ],
           ),
@@ -99,11 +99,11 @@ class _EventCard extends StatelessWidget {
           if (e.usdAmount != null && e.rate != null)
             Text(
               '\$${formatMoney(e.usdAmount!)} بسعر ${formatRate(e.rate!)}',
-              style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+              style: TextStyle(fontSize: 12, color: AppColors.textMid),
             ),
           Text(
             'الرصيد \$${formatMoney(e.balanceBefore)} ← \$${formatMoney(e.balanceAfter)}',
-            style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+            style: TextStyle(fontSize: 12, color: AppColors.textMid),
           ),
           const SizedBox(height: 4),
           Text(

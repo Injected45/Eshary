@@ -139,10 +139,14 @@ void main() {
   });
 
   test('every cancellation is yellow, in one place', () {
-    const c = AppColors.cancelled;
+    final c = AppColors.cancelled;
     // golden yellow leaning to orange: strong red, a bit less green, no blue
-    expect(c.r * 255, greaterThan(200));
-    expect(c.g * 255, greaterThan(150));
+    // (bright on the dark field; a deeper gold on the light one, to be read
+    // on white — test/theme_palette_test.dart checks its contrast)
+    if (!AppColors.isLight) {
+      expect(c.r * 255, greaterThan(200));
+      expect(c.g * 255, greaterThan(150));
+    }
     expect(c.b * 255, lessThan(60));
     expect(c.g / c.r, inInclusiveRange(0.6, 0.85),
         reason: 'not neon yellow, not orange');

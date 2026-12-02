@@ -76,7 +76,7 @@ class _Empty extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 60),
         child: Column(
           children: [
-            const FaIcon(
+            FaIcon(
               FontAwesomeIcons.bellSlash,
               size: 34,
               color: AppColors.textLow,
@@ -85,7 +85,7 @@ class _Empty extends StatelessWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow, fontSize: 13),
+              style: TextStyle(color: AppColors.textLow, fontSize: 13),
             ),
           ],
         ),
@@ -152,7 +152,7 @@ class _Tile extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       _stamp.format(n.createdAt),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),

@@ -48,7 +48,7 @@ class _SubUsersScreenState extends ConsumerState<SubUsersScreen> {
             child: Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow),
+              style: TextStyle(color: AppColors.textLow),
             ),
           ),
         ),
@@ -69,7 +69,7 @@ class _SubUsersScreenState extends ConsumerState<SubUsersScreen> {
             ),
             const SizedBox(height: 16),
             if (rows.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 64),
                 child: Center(
                   child: Column(
@@ -163,7 +163,7 @@ class _SubUserCard extends ConsumerWidget {
                         color: AppColors.accent.withValues(alpha: 0.4),
                       ),
                     ),
-                    child: const FaIcon(
+                    child: FaIcon(
                       FontAwesomeIcons.userTie,
                       size: 16,
                       color: AppColors.accent,
@@ -175,7 +175,7 @@ class _SubUserCard extends ConsumerWidget {
                       user.employeeName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -207,14 +207,14 @@ class _SubUserCard extends ConsumerWidget {
                             children: [
                               Text(
                                 user.phoneNumber,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.textLow,
                                   fontSize: 12,
                                   fontFamily: 'monospace',
                                 ),
                               ),
                               const SizedBox(width: 6),
-                              const FaIcon(
+                              FaIcon(
                                 FontAwesomeIcons.pen,
                                 size: 9,
                                 color: AppColors.textLow,
@@ -229,7 +229,7 @@ class _SubUserCard extends ConsumerWidget {
                             child: Text(
                               user.googleEmail!,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textMid,
                                 fontSize: 11,
                               ),
@@ -250,7 +250,7 @@ class _SubUserCard extends ConsumerWidget {
                                   return const SizedBox.shrink();
                                 return Text(
                                   name,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppColors.textMid,
                                     fontSize: 11,
                                   ),
@@ -273,7 +273,7 @@ class _SubUserCard extends ConsumerWidget {
                 children: [
                   IconButton(
                     onPressed: () => _openActivity(context),
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.clockRotateLeft,
                       size: 14,
                       color: AppColors.textMid,
@@ -283,7 +283,7 @@ class _SubUserCard extends ConsumerWidget {
                   ),
                   IconButton(
                     onPressed: () => _openPermissions(context),
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.userShield,
                       size: 14,
                       color: AppColors.warning,
@@ -295,7 +295,7 @@ class _SubUserCard extends ConsumerWidget {
                     onPressed: user.status == SubUserStatus.active
                         ? () => _issueQr(context, ref)
                         : null,
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.qrcode,
                       size: 14,
                       color: AppColors.positive,
@@ -305,7 +305,7 @@ class _SubUserCard extends ConsumerWidget {
                   ),
                   IconButton(
                     onPressed: () => _regenerateCode(context, ref),
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.key,
                       size: 14,
                       color: AppColors.accent,
@@ -333,7 +333,7 @@ class _SubUserCard extends ConsumerWidget {
                           color: AppColors.warning.withValues(alpha: 0.4),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'لم يسجّل دخوله بعد',
                         style: TextStyle(
                           color: AppColors.warning,
@@ -345,7 +345,7 @@ class _SubUserCard extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const Divider(color: AppColors.glassBorder, height: 1),
+              Divider(color: AppColors.glassBorder, height: 1),
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -401,7 +401,7 @@ class _SubUserCard extends ConsumerWidget {
                   if (user.deviceId != null && user.deviceId!.isNotEmpty)
                     IconButton(
                       onPressed: () => _resetDevice(context, ref),
-                      icon: const FaIcon(
+                      icon: FaIcon(
                         FontAwesomeIcons.mobileScreen,
                         size: 14,
                         color: AppColors.warning,
@@ -410,7 +410,7 @@ class _SubUserCard extends ConsumerWidget {
                     ),
                   IconButton(
                     onPressed: () => _delete(context, ref),
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.trashCan,
                       size: 14,
                       color: AppColors.negative,
@@ -533,7 +533,7 @@ class _SubUserCard extends ConsumerWidget {
             FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.warning,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.onAccent,
               ),
               onPressed: () => Navigator.pop(context, 'reset'),
               child: const Text('جهاز جديد'),
@@ -634,7 +634,7 @@ class _SubUserCard extends ConsumerWidget {
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.warning,
-              foregroundColor: Colors.black,
+              foregroundColor: AppColors.onAccent,
             ),
             onPressed: () => Navigator.pop(context, true),
             child: const Text('إعادة الضبط'),

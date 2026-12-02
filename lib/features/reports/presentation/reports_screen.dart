@@ -101,16 +101,16 @@ class ReportsScreen extends StatelessWidget {
               leading: FaIcon(r.icon, size: 20, color: AppColors.accent),
               title: Text(
                 r.title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textHigh,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               subtitle: Text(
                 r.subtitle,
-                style: const TextStyle(color: AppColors.textLow, fontSize: 12),
+                style: TextStyle(color: AppColors.textLow, fontSize: 12),
               ),
-              trailing: const FaIcon(
+              trailing: FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 14,
                 color: AppColors.textLow,

@@ -335,7 +335,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
                   'كما في ${LibyaDateFormat('yyyy/MM/dd HH:mm').format(_at)}',
                   textAlign: TextAlign.center,
                   style:
-                      const TextStyle(fontSize: 12, color: AppColors.textLow),
+                      TextStyle(fontSize: 12, color: AppColors.textLow),
                 ),
               ),
             const SizedBox(height: 12),
@@ -401,7 +401,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
           Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ],
         data: data,
@@ -413,7 +413,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
           GlassCard(
             child: Column(
               children: [
-                const Text(
+                Text(
                   'صافي الربح',
                   style: TextStyle(fontSize: 12, color: AppColors.textMid),
                 ),
@@ -440,7 +440,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
             for (final l in s.expenses) _Row(l.name, _lyd(-l.amount)),
             if (s.expenses.isEmpty) const _Row('لا شيء', ''),
           ]),
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 10),
             child: Text(
               '«نتيجة بيع العملة» = ما قبضته من البيع ناقص تكلفة الدولار '
@@ -553,10 +553,10 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
             Text(
               'يظهر أول ${j.lines.length} سطر من ${j.total}. ضيّق الفترة لترى البقية.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.warning),
+              style: TextStyle(fontSize: 12, color: AppColors.warning),
             ),
           if (groups.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Text(
                 'لا قيود في هذه الفترة',
@@ -612,7 +612,7 @@ class _LedgerScreenState extends ConsumerState<LedgerScreen> {
           final when = LibyaDateFormat('yyyy/MM/dd HH:mm');
           return [
             if (all.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Text(
                   'لم تُقفل أي فترة بعد.',

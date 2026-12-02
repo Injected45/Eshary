@@ -84,7 +84,7 @@ class _EmployeePermissionsDialogState
             children: [
               Row(
                 children: [
-                  const FaIcon(
+                  FaIcon(
                     FontAwesomeIcons.userShield,
                     color: AppColors.accent,
                     size: 16,
@@ -93,7 +93,7 @@ class _EmployeePermissionsDialogState
                   Expanded(
                     child: Text(
                       'صلاحيات ${widget.user.employeeName}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,
@@ -103,7 +103,7 @@ class _EmployeePermissionsDialogState
                 ],
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'ما لم تُمنح لا تظهر للموظف. تُحفظ فوراً ويمكنك سحبها في أي وقت.',
                 style: TextStyle(
                   color: AppColors.textLow,
@@ -122,7 +122,7 @@ class _EmployeePermissionsDialogState
                           padding: const EdgeInsets.only(top: 8, bottom: 2),
                           child: Text(
                             entry.key,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.accent,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -145,7 +145,7 @@ class _EmployeePermissionsDialogState
                                     }),
                             title: Text(
                               p.label,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textHigh,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -153,7 +153,7 @@ class _EmployeePermissionsDialogState
                             ),
                             subtitle: Text(
                               p.description,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textLow,
                                 fontSize: 11,
                                 height: 1.4,

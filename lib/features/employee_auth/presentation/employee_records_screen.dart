@@ -88,7 +88,7 @@ class _EmployeeRecordsScreenState extends ConsumerState<EmployeeRecordsScreen> {
           incomingTotal: incomingTotal,
         ),
         if (!seesExits && !seesEntries)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 12),
             child: GlassCard(
               child: Text(
@@ -120,7 +120,7 @@ class _EmployeeRecordsScreenState extends ConsumerState<EmployeeRecordsScreen> {
               label: const Text('فرق الحركة (مع الرسم البياني والتفاصيل)'),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.accent,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.onAccent,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
             ),
@@ -147,7 +147,7 @@ class _EmployeeRecordsScreenState extends ConsumerState<EmployeeRecordsScreen> {
             onToggle: () => _toggle(_OpenSection.incoming),
             child: _CurrencyBuyList(rows: allIncoming),
           ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(vertical: 16),
           child: Text(
             'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -245,7 +245,7 @@ class _SummaryCard extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textHigh,
@@ -256,7 +256,7 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             '$count عملية',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               color: AppColors.textLow,
             ),
@@ -312,7 +312,7 @@ class _Section extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textHigh,
@@ -372,7 +372,7 @@ class _TransferList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (rows.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 14),
         child: Center(
           child: Text(
@@ -428,7 +428,7 @@ class _CurrencyBuyList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (rows.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 14),
         child: Center(
           child: Text(
@@ -526,7 +526,7 @@ class _RecordTile extends StatelessWidget {
                   Flexible(
                     child: Text(
                       top,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,
@@ -536,7 +536,7 @@ class _RecordTile extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   if (cancelled)
-                    const _StatusPill(
+                    _StatusPill(
                       label: 'ملغاة',
                       color: AppColors.cancelled,
                     )
@@ -555,7 +555,7 @@ class _RecordTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 middle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   color: AppColors.textMid,
                 ),
@@ -564,7 +564,7 @@ class _RecordTile extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 bottom,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
                   color: AppColors.textLow,
                   fontFamily: 'monospace',

@@ -96,7 +96,15 @@ void main() {
         tester.widget<Container>(find.byKey(const ValueKey('top-message')));
     final fill = (box.decoration! as BoxDecoration).color!;
     expect(fill.a, lessThan(1), reason: 'translucent');
-    expect(fill.r, lessThan(0.75), reason: 'never a flat bright white');
+    if (AppColors.isLight) {
+      // on the light field the glass is white: its grey rim shows its edge
+      expect(
+        (box.decoration! as BoxDecoration).border,
+        Border.all(color: AppColors.glassBorderStrong),
+      );
+    } else {
+      expect(fill.r, lessThan(0.75), reason: 'never a flat bright white');
+    }
     expect(find.byType(BackdropFilter), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

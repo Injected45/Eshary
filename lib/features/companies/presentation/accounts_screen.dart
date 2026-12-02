@@ -28,7 +28,8 @@ class AccountsScreen extends ConsumerStatefulWidget {
 class _AccountsScreenState extends ConsumerState<AccountsScreen> {
   final Set<String> _expanded = <String>{};
 
-  static const _accentCycle = <Color>[
+  // a getter: the colours follow the light / dark mode
+  static List<Color> get _accentCycle => <Color>[
     AppColors.accent,
     AppColors.warning,
     AppColors.positive,
@@ -64,7 +65,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
             16,
             contentBottomPadding(context),
           ),
-          child: const Center(
+          child: Center(
             child: GlassCard(
               padding: EdgeInsets.symmetric(
                 horizontal: 24,
@@ -203,7 +204,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                   label: const Text('الخزينة وسعر التكلفة'),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.positive,
-                    foregroundColor: Colors.black,
+                    foregroundColor: AppColors.onAccent,
                     minimumSize: const Size.fromHeight(44),
                   ),
                 ),
@@ -219,7 +220,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         ),
         const SizedBox(height: 16),
         if (ecsWithAccounts.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
             child: Center(
               child: Text(
@@ -273,7 +274,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         child: Center(
           child: Text(
             '$e',
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ),
       );
@@ -300,7 +301,7 @@ class _TotalBalanceCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'إجمالي الأرصدة',
                   style: TextStyle(
                     color: AppColors.textMid,
@@ -310,7 +311,7 @@ class _TotalBalanceCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '\$${formatMoney(total)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.positive,
                     fontWeight: FontWeight.w700,
                     fontSize: 22,
@@ -319,7 +320,7 @@ class _TotalBalanceCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   'إجمالي $accountsCount حسابات في $companiesCount شركات صرافة',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 11,
                   ),
@@ -340,7 +341,7 @@ class _TotalBalanceCard extends StatelessWidget {
               ),
               color: AppColors.positive.withValues(alpha: 0.10),
             ),
-            child: const FaIcon(
+            child: FaIcon(
               FontAwesomeIcons.arrowUp,
               size: 22,
               color: AppColors.positive,
@@ -412,7 +413,7 @@ class _ExchangeCompanyCard extends StatelessWidget {
                   children: [
                     Text(
                       exchangeCompany.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
@@ -425,7 +426,7 @@ class _ExchangeCompanyCard extends StatelessWidget {
                         if (country != null && country.isNotEmpty)
                           Text(
                             'دولة $country',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textMid,
                               fontSize: 11,
                             ),
@@ -446,7 +447,7 @@ class _ExchangeCompanyCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const Text(
+                      Text(
                         'إجمالي الرصيد',
                         style: TextStyle(
                           color: AppColors.textLow,
@@ -525,7 +526,7 @@ class _ExchangesTable extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
                     'اسم الحساب',
                     textAlign: TextAlign.center,
@@ -536,7 +537,7 @@ class _ExchangesTable extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'رقم الحساب',
                     textAlign: TextAlign.center,
@@ -547,7 +548,7 @@ class _ExchangesTable extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'الرصيد',
                     textAlign: TextAlign.center,
@@ -563,7 +564,7 @@ class _ExchangesTable extends StatelessWidget {
             ),
           ),
           for (final ex in exchanges) ...[
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
               color: AppColors.glassBorder,
@@ -579,7 +580,7 @@ class _ExchangesTable extends StatelessWidget {
                     child: Text(
                       companyNameById[ex.companyId] ?? '—',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontSize: 13,
                       ),
@@ -591,7 +592,7 @@ class _ExchangesTable extends StatelessWidget {
                           ? '—'
                           : ex.ourCode!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontSize: 13,
                       ),
@@ -617,7 +618,7 @@ class _ExchangesTable extends StatelessWidget {
                         padding: EdgeInsets.zero,
                         tooltip: 'خصم عمولة',
                         onPressed: () => onExpense!(ex),
-                        icon: const FaIcon(
+                        icon: FaIcon(
                           FontAwesomeIcons.fileInvoiceDollar,
                           size: 15,
                           color: AppColors.negative,

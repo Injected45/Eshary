@@ -107,8 +107,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     super.dispose();
   }
 
-  static const _outColor = AppColors.negative;
-  static const _inColor = AppColors.positive;
+  // getters: the colours follow the light / dark mode
+  static Color get _outColor => AppColors.negative;
+  static Color get _inColor => AppColors.positive;
 
   /// Re-themes [child] so buttons, focus borders and other primary-coloured
   /// widgets pick up [color] without touching the screen itself.
@@ -317,13 +318,13 @@ class _TransfersHub extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
             child: Row(
               children: [
-                const FaIcon(
+                FaIcon(
                   FontAwesomeIcons.commentDots,
                   size: 16,
                   color: AppColors.warning,
                 ),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'لديك رسائل عملية محفوظة لم تُرسَل بعد',
                     style: TextStyle(
@@ -428,9 +429,10 @@ class _GlassBottomNav extends StatelessWidget {
               color: AppColors.glassFillStrong,
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppColors.glassBorder),
-              boxShadow: const [
+              // deep on black, a soft lift on the light field
+              boxShadow: [
                 BoxShadow(
-                  color: Color(0x66000000),
+                  color: AppColors.cardShadow,
                   blurRadius: 28,
                   offset: Offset(0, 14),
                 ),

@@ -36,7 +36,7 @@ class OpeningBalancesScreen extends ConsumerWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 16, 16, contentBottomPadding(context)),
         children: [
-          const GlassCard(
+          GlassCard(
             padding: EdgeInsets.all(14),
             child: Text(
               'من هنا تبدأ: ما في كل حساب من دولار نقدي ودولار مصرفي بسعر '
@@ -63,7 +63,7 @@ class OpeningBalancesScreen extends ConsumerWidget {
                         _Line('مصرفي (المصرف)',
                             '${formatMoney(s.openingBank)} د.ل'),
                         const SizedBox(height: 6),
-                        const Text(
+                        Text(
                           'سُجّل رصيد الدينار. الإيداع والسحب من «خزينة الدينار».',
                           style: TextStyle(
                             fontSize: 11.5,
@@ -87,7 +87,7 @@ class OpeningBalancesScreen extends ConsumerWidget {
                 ..sort((a, b) => '${a.companyName} ${a.accountName}'
                     .compareTo('${b.companyName} ${b.accountName}'));
               if (list.isEmpty) {
-                return const _ErrorText(
+                return _ErrorText(
                   'لا توجد حسابات بعد. أضفها من «حساباتي» ثم ارجع إلى هنا.',
                   color: AppColors.textLow,
                 );
@@ -152,7 +152,7 @@ Future<bool> _confirm(BuildContext context, List<String> lines) async {
               child: Text(l),
             ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'يُسجَّل مرة واحدة. أي تصحيح بعده من «الخزينة».',
             style: TextStyle(fontSize: 12, color: AppColors.textLow),
           ),
@@ -392,7 +392,7 @@ class _AccountOpeningCardState extends ConsumerState<_AccountOpeningCard> {
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
                   'القيمة: ${formatMoney(lydFor(usd, cost))} د.ل',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     color: AppColors.textLow,
                   ),
@@ -424,7 +424,7 @@ class _AccountOpeningCardState extends ConsumerState<_AccountOpeningCard> {
             Text(
               'في الحساب \$${formatMoney(b.balance)} لم تُقسَّم بعد بين '
               'النقدي والمصرفي. قسّمها من «الخزينة» ← دفاتر الحسابات.',
-              style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+              style: TextStyle(fontSize: 12, color: AppColors.textLow),
             )
           else ...[
             _book(kBookCash),
@@ -492,7 +492,7 @@ class _Line extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(color: AppColors.textLow),
+                style: TextStyle(color: AppColors.textLow),
               ),
             ),
             Text(
@@ -506,9 +506,11 @@ class _Line extends StatelessWidget {
 }
 
 class _ErrorText extends StatelessWidget {
-  const _ErrorText(this.text, {this.color = AppColors.negative});
+  const _ErrorText(this.text, {Color? color}) : _color = color;
   final String text;
-  final Color color;
+  // the default follows the light / dark mode
+  final Color? _color;
+  Color get color => _color ?? AppColors.negative;
 
   @override
   Widget build(BuildContext context) => Padding(

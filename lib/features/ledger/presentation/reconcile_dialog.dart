@@ -171,7 +171,7 @@ class _ReconcileDialogState extends ConsumerState<_ReconcileDialog> {
                   ),
                 ),
                 if (!r.matches)
-                  const Text(
+                  Text(
                     'راجع العمليات بين الكشفين. إن ثبت الفرق صحّحه من '
                     '«تسوية الرصيد» مع ذكر السبب.',
                     style: TextStyle(fontSize: 11, color: AppColors.textLow),

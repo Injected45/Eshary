@@ -228,7 +228,7 @@ class _DebtAgingScreenState extends ConsumerState<DebtAgingScreen> {
         const SizedBox(height: 6),
         Row(
           children: [
-            const Text(
+            Text(
               'الترتيب:',
               style: TextStyle(fontSize: 12, color: AppColors.textLow),
             ),
@@ -253,7 +253,7 @@ class _DebtAgingScreenState extends ConsumerState<DebtAgingScreen> {
             Text(
               '${rows.length} · ${lydText(shownTotal)}',
               textDirection: TextDirection.ltr,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textMid,
@@ -328,7 +328,7 @@ class _DebtCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           'نقدي ${formatMoney(r.cash)} · مصرفي ${formatMoney(r.bank)}',
-          style: const TextStyle(fontSize: 12, color: AppColors.textLow),
+          style: TextStyle(fontSize: 12, color: AppColors.textLow),
         ),
         if (ages.isNotEmpty) ...[
           const SizedBox(height: 4),
@@ -350,7 +350,7 @@ class _DebtCard extends StatelessWidget {
                 r.lastSettle == null
                     ? (ours ? 'لم يُحصَّل منه شيء بعد' : 'لم نسدد له شيئًا بعد')
                     : '$settleWord ${f.format(r.lastSettle!)}',
-                style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+                style: TextStyle(fontSize: 12, color: AppColors.textMid),
               ),
             ),
             if (waiting != null)
@@ -371,7 +371,7 @@ class _DebtCard extends StatelessWidget {
               r.limit == null || r.limit == 0
                   ? 'تجاوز الحد: لا حد دين له'
                   : 'تجاوز حد الدين (${formatMoney(r.limit!)} د.ل)',
-              style: const TextStyle(fontSize: 12, color: AppColors.negative),
+              style: TextStyle(fontSize: 12, color: AppColors.negative),
             ),
           ),
       ]),

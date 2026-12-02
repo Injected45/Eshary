@@ -72,7 +72,7 @@ Future<void> confirmAndDeleteParty(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'حذف الجهة؟',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -86,7 +86,7 @@ Future<void> confirmAndDeleteParty(
                 'ستُحذف الجهة «$label».',
                 key: const ValueKey('delete-party-what'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textMid, height: 1.5),
+                style: TextStyle(color: AppColors.textMid, height: 1.5),
               ),
               if (goes != null)
                 Text(
@@ -94,7 +94,7 @@ Future<void> confirmAndDeleteParty(
                   'لها أثر في أي مكان.',
                   key: const ValueKey('delete-party-company'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.warning,
                     fontSize: 13,
                     height: 1.5,
@@ -107,7 +107,7 @@ Future<void> confirmAndDeleteParty(
                       : 'تبقى شركة «$company» لأن جهات أخرى تستعملها.',
                   key: const ValueKey('delete-party-company-kept'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 12,
                     height: 1.5,

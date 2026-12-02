@@ -219,7 +219,7 @@ class _PanelState extends State<_Panel> with TickerProviderStateMixin {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Padding(
+                                Padding(
                                   padding: EdgeInsets.only(top: 2),
                                   child: FaIcon(
                                     FontAwesomeIcons.bell,
@@ -259,7 +259,7 @@ class _PanelState extends State<_Panel> with TickerProviderStateMixin {
                                               const EdgeInsets.only(top: 4),
                                           child: Text(
                                             '+ ${widget.more} إشعارات أخرى',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               color: AppColors.accent,
                                               fontSize: 12,
                                               fontWeight: FontWeight.w700,

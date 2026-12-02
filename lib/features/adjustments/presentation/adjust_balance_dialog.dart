@@ -176,7 +176,7 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
               children: [
                 Text(
                   'تسوية رصيد ${widget.accountName}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.warning,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -202,13 +202,13 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
                 const SizedBox(height: 10),
                 Text(
                   'الرصيد الحالي \$${formatMoney(_current)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'اكتب الرصيد الصحيح كما في كشف الشركة. يُحفظ الفرق مع السبب '
                   'واسمك ويظهر في كشف الحساب، ولا يغيّر سعر التكلفة.',
                   style: TextStyle(
@@ -283,7 +283,7 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
                   Text(
                     _error!,
                     key: const ValueKey('adjust-error'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.negative,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -307,7 +307,7 @@ class _AdjustBalanceDialogState extends ConsumerState<AdjustBalanceDialog> {
                         key: const ValueKey('adjust-save'),
                         style: FilledButton.styleFrom(
                           backgroundColor: AppColors.warning,
-                          foregroundColor: Colors.black,
+                          foregroundColor: AppColors.onAccent,
                         ),
                         onPressed: _busy ? null : _submit,
                         child: _busy

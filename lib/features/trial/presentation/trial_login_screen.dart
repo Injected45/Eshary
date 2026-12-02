@@ -115,7 +115,7 @@ class _TrialLoginScreenState extends ConsumerState<TrialLoginScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Center(
+          Center(
             child: FaIcon(
               FontAwesomeIcons.whatsapp,
               size: 30,
@@ -123,7 +123,7 @@ class _TrialLoginScreenState extends ConsumerState<TrialLoginScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
+          Text(
             'دخول حسابي',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -133,7 +133,7 @@ class _TrialLoginScreenState extends ConsumerState<TrialLoginScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'اكتب رقمك المسجّل، فيصلك رمز التحقق على واتساب.',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -146,7 +146,7 @@ class _TrialLoginScreenState extends ConsumerState<TrialLoginScreen> {
           PhoneInput(enabled: !_sent && !_busy, onChanged: (v) => _phone = v),
           if (_sent) ...[
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'إن كان هذا الرقم مسجّلاً لدينا فسيصله رمز على واتساب خلال لحظات.',
               textAlign: TextAlign.center,
               key: ValueKey('login-generic-note'),

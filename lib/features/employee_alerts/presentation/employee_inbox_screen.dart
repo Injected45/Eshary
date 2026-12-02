@@ -80,7 +80,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
             child: Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow),
+              style: TextStyle(color: AppColors.textLow),
             ),
           ),
         ),
@@ -97,7 +97,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
                 .addPostFrameCallback((_) => _markRead(unread));
           }
           if (messages.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: Text(
@@ -132,7 +132,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
                               width: 9,
                               height: 9,
                               margin: const EdgeInsetsDirectional.only(end: 8),
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 color: AppColors.accent,
                                 shape: BoxShape.circle,
                               ),
@@ -140,7 +140,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
                           Expanded(
                             child: Text(
                               (m.title ?? '').isEmpty ? 'رسالة' : m.title!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textHigh,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w800,
@@ -152,7 +152,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
                       const SizedBox(height: 6),
                       Text(
                         m.body,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textMid,
                           fontSize: 13,
                           height: 1.6,
@@ -161,7 +161,7 @@ class _EmployeeInboxScreenState extends ConsumerState<EmployeeInboxScreen> {
                       const SizedBox(height: 8),
                       Text(
                         _dateFmt.format(m.createdAt),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textLow,
                           fontSize: 11,
                         ),

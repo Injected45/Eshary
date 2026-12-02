@@ -62,7 +62,7 @@ class _DeletedAccountsScreenState extends ConsumerState<DeletedAccountsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: TextField(
                 controller: _search,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'بحث بالبريد الإلكتروني أو رقم الهاتف',
                   prefixIcon: Icon(Icons.search, color: AppColors.textLow),
                 ),
@@ -79,7 +79,7 @@ class _DeletedAccountsScreenState extends ConsumerState<DeletedAccountsScreen> {
                     child: Text(
                       friendlyError(e),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.textLow),
+                      style: TextStyle(color: AppColors.textLow),
                     ),
                   ),
                 ),
@@ -97,7 +97,7 @@ class _DeletedAccountsScreenState extends ConsumerState<DeletedAccountsScreen> {
                     return Center(
                       child: Text(
                         all.isEmpty ? 'لم يُحذف أي حساب بعد.' : 'لا توجد نتائج',
-                        style: const TextStyle(color: AppColors.textLow),
+                        style: TextStyle(color: AppColors.textLow),
                       ),
                     );
                   }
@@ -140,14 +140,14 @@ class _Card extends StatelessWidget {
                 child: Text(
                   label,
                   style:
-                      const TextStyle(color: AppColors.textLow, fontSize: 12),
+                      TextStyle(color: AppColors.textLow, fontSize: 12),
                 ),
               ),
               Expanded(
                 child: Text(
                   value,
                   textDirection: dir,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -172,7 +172,7 @@ class _Card extends StatelessWidget {
           Text(
             '#$number  ${d.email}',
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.negative,
               fontSize: 14,
               fontWeight: FontWeight.w800,

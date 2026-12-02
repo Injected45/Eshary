@@ -42,7 +42,7 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
         padding: EdgeInsets.fromLTRB(16, 16, 16, contentBottomPadding(context)),
         children: [
           if (entries.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 60),
               child: Center(
                 child: Text(
@@ -56,7 +56,7 @@ class _LogsScreenState extends ConsumerState<LogsScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: _LogEntryCard(entry: entry),
             ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
               'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -128,7 +128,7 @@ class _LogEntryCardState extends State<_LogEntryCard> {
               Expanded(
                 child: Text(
                   dateTime.format(widget.entry.timestamp),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 11,
                   ),
@@ -156,7 +156,7 @@ class _LogEntryCardState extends State<_LogEntryCard> {
           const SizedBox(height: 8),
           Text(
             widget.entry.message,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textHigh,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -175,7 +175,7 @@ class _LogEntryCardState extends State<_LogEntryCard> {
                 ),
                 child: SelectableText(
                   widget.entry.error!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textMid,
                     fontFamily: 'monospace',
                     fontSize: 11,
@@ -194,7 +194,7 @@ class _LogEntryCardState extends State<_LogEntryCard> {
                 ),
                 child: SelectableText(
                   widget.entry.stackTrace!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textDim,
                     fontFamily: 'monospace',
                     fontSize: 10,

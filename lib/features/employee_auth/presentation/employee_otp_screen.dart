@@ -154,7 +154,7 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Center(
+                      Center(
                         child: FaIcon(
                           FontAwesomeIcons.whatsapp,
                           size: 34,
@@ -162,7 +162,7 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const Text(
+                      Text(
                         'رمز التحقق',
                         textAlign: TextAlign.center,
                         style: TextStyle(
@@ -179,7 +179,7 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
                                 '(${_phone ?? ''}).'
                             : 'جارٍ إرسال الرمز إلى رقمك المسجَّل لدى المدير...',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textLow,
                           fontSize: 13,
                           height: 1.6,
@@ -222,7 +222,7 @@ class _EmployeeOtpScreenState extends ConsumerState<EmployeeOtpScreen> {
                           ),
                           child: Text(
                             _error!,
-                            style: const TextStyle(color: AppColors.negative),
+                            style: TextStyle(color: AppColors.negative),
                           ),
                         ),
                       ],

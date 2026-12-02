@@ -99,7 +99,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                       ),
                       border: Border.all(color: AppColors.glassBorderStrong),
                     ),
-                    child: const FaIcon(
+                    child: FaIcon(
                       FontAwesomeIcons.bookmark,
                       size: 16,
                       color: AppColors.accent,
@@ -109,7 +109,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                   Expanded(
                     child: Text(
                       cfg.listTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,
@@ -148,7 +148,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                 data: (all) {
                   final items = filterParties(all, _query);
                   if (all.isNotEmpty && items.isEmpty) {
-                    return const Padding(
+                    return Padding(
                       padding: EdgeInsets.symmetric(vertical: 18),
                       child: Center(
                         child: Text(
@@ -171,7 +171,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                         child: Text(
                           cfg.emptyMessage,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textLow,
                             fontSize: 13,
                           ),
@@ -203,7 +203,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                               ),
                               child: Row(
                                 children: [
-                                  const FaIcon(
+                                  FaIcon(
                                     FontAwesomeIcons.user,
                                     size: 14,
                                     color: AppColors.accent,
@@ -216,7 +216,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                                       children: [
                                         Text(
                                           item.name,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.textHigh,
@@ -225,7 +225,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                                         const SizedBox(height: 2),
                                         Text(
                                           partySubtitle(item),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
                                             color: AppColors.textLow,
                                           ),
@@ -237,7 +237,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                                     IconButton(
                                       key: ValueKey('party-edit-${item.id}'),
                                       tooltip: 'تعديل الجهة وحروف الإشاري',
-                                      icon: const FaIcon(
+                                      icon: FaIcon(
                                         FontAwesomeIcons.penToSquare,
                                         size: 14,
                                         color: AppColors.accent,
@@ -254,7 +254,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                                     ),
                                   if (!isEmployee)
                                     IconButton(
-                                      icon: const FaIcon(
+                                      icon: FaIcon(
                                         FontAwesomeIcons.trash,
                                         size: 14,
                                         color: AppColors.negative,
@@ -277,7 +277,7 @@ class _SavedClientsDialogState extends ConsumerState<SavedClientsDialog> {
                 ),
                 error: (e, _) => Text(
                   '$e',
-                  style: const TextStyle(color: AppColors.negative),
+                  style: TextStyle(color: AppColors.negative),
                 ),
               ),
             ],

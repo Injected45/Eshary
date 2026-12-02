@@ -151,13 +151,13 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const FaIcon(
+                      FaIcon(
                         FontAwesomeIcons.fingerprint,
                         size: 56,
                         color: AppColors.accent,
                       ),
                       const SizedBox(height: 16),
-                      const Text(
+                      Text(
                         'التطبيق مقفل',
                         style: TextStyle(
                           color: AppColors.textHigh,

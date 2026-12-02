@@ -132,7 +132,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Center(
+                  Center(
                     child: FaIcon(
                       FontAwesomeIcons.triangleExclamation,
                       size: 30,
@@ -140,7 +140,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     'حذف الحساب نهائي',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -150,7 +150,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  const Text(
+                  Text(
                     'سيُحذف حسابك وكل ما يملكه: الشركات والحسابات والعملاء والمستفيدون وكل العمليات '
                     'والموظفون والفروع. لا يمكن التراجع ولا استرجاع البيانات. '
                     'نوصيك بتنزيل تقاريرك قبل الحذف.',
@@ -164,7 +164,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                   Text(
                     'للتأكد أنك صاحب الحساب، سيصل رمز على واتساب إلى الرقم المسجّل. '
                     'للمساعدة: ${supportContactText()}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 12,
                       height: 1.6,
@@ -214,7 +214,7 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
                     const SizedBox(height: 12),
                     Text(
                       _left == null ? _error! : '$_error (متبقي $_left محاولة)',
-                      style: const TextStyle(color: AppColors.negative),
+                      style: TextStyle(color: AppColors.negative),
                     ),
                   ],
                   const SizedBox(height: 8),

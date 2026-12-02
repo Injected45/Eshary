@@ -50,13 +50,13 @@ class EmployeeActivityScreen extends ConsumerWidget {
             child: Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow),
+              style: TextStyle(color: AppColors.textLow),
             ),
           ),
         ),
         data: (logs) {
           if (logs.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: Column(
@@ -124,7 +124,7 @@ class _LogTile extends StatelessWidget {
               children: [
                 Text(
                   activityEventLabel(log.eventType),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textHigh,
@@ -133,7 +133,7 @@ class _LogTile extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   dateFmt.format(log.createdAt.toLocal()),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     color: AppColors.textLow,
                   ),

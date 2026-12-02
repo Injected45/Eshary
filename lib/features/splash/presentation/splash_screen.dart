@@ -117,7 +117,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   ),
                   const SizedBox(height: 24),
                   ShaderMask(
-                    shaderCallback: (rect) => const LinearGradient(
+                    shaderCallback: (rect) => LinearGradient(
                       colors: [AppColors.accent, AppColors.positive],
                     ).createShader(rect),
                     child: const Text(
@@ -134,7 +134,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
+                  Text(
                     'إدارة العمليات المالية',
                     style: TextStyle(
                       color: AppColors.textLow,
@@ -142,7 +142,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                     ),
                   ),
                   const SizedBox(height: 56),
-                  const SizedBox(
+                  SizedBox(
                     width: 120,
                     child: LinearProgressIndicator(
                       minHeight: 2,

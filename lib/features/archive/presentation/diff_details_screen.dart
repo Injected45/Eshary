@@ -513,7 +513,7 @@ class _BigDiffCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'فرق الحركة',
                   style: TextStyle(
                     color: AppColors.textMid,
@@ -545,7 +545,7 @@ class _BigDiffCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       caption,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 12,
                       ),
@@ -574,7 +574,7 @@ class _ChartCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(left: 8, right: 8, bottom: 6),
             child: Text(
               'حركة الشراء والبيع',
@@ -589,7 +589,7 @@ class _ChartCard extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
+            children: [
               _LegendDot(label: 'الشراء', color: AppColors.positive),
               SizedBox(width: 16),
               _LegendDot(label: 'البيع', color: AppColors.negative),
@@ -600,7 +600,7 @@ class _ChartCard extends StatelessWidget {
             height: 220,
             child: hasAny && buckets.isNotEmpty
                 ? _LineChart(buckets: buckets)
-                : const Center(
+                : Center(
                     child: Text(
                       'لا توجد بيانات لعرضها',
                       style: TextStyle(
@@ -638,7 +638,7 @@ class _LegendDot extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             color: AppColors.textMid,
             fontWeight: FontWeight.w600,
@@ -685,8 +685,9 @@ class _LineChart extends StatelessWidget {
           show: true,
           drawVerticalLine: false,
           horizontalInterval: yInterval,
-          getDrawingHorizontalLine: (_) => const FlLine(
-            color: Color(0x22FFFFFF),
+          // a faint line on either field
+          getDrawingHorizontalLine: (_) => FlLine(
+            color: AppColors.glassBorder,
             strokeWidth: 1,
           ),
         ),
@@ -703,7 +704,7 @@ class _LineChart extends StatelessWidget {
               interval: yInterval,
               getTitlesWidget: (v, meta) {
                 if (v == 0) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.only(right: 4),
                     child: Text(
                       '0',
@@ -718,7 +719,7 @@ class _LineChart extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 4),
                   child: Text(
                     _shortMoney(v),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 10,
                     ),
@@ -744,7 +745,7 @@ class _LineChart extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     buckets[i].label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 10,
                     ),
@@ -771,7 +772,7 @@ class _LineChart extends StatelessWidget {
               return [
                 LineTooltipItem(
                   '${b.label}\n',
-                  const TextStyle(
+                  TextStyle(
                     color: AppColors.textHigh,
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
@@ -779,7 +780,7 @@ class _LineChart extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: 'الشراء  \$${formatMoney(b.income)}\n',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.positive,
                         fontWeight: FontWeight.w700,
                         fontSize: 11,
@@ -787,7 +788,7 @@ class _LineChart extends StatelessWidget {
                     ),
                     TextSpan(
                       text: 'البيع  \$${formatMoney(b.outgoing)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.negative,
                         fontWeight: FontWeight.w700,
                         fontSize: 11,
@@ -975,7 +976,7 @@ class _SummaryTile extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textLow,
               fontSize: 11,
             ),
@@ -1150,7 +1151,7 @@ class _OperationsTable extends ConsumerWidget {
           onExpansionChanged: (_) => onToggle(),
           tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
-          title: const Text(
+          title: Text(
             'كل العمليات',
             style: TextStyle(
               color: AppColors.textHigh,
@@ -1167,7 +1168,7 @@ class _OperationsTable extends ConsumerWidget {
           ),
           children: [
             if (rows.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Center(
                   child: Text(
@@ -1233,7 +1234,7 @@ class _OperationsTable extends ConsumerWidget {
                         )),
                         DataCell(Text(
                           r.reference,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontFamily: 'monospace',
                             color: AppColors.textHigh,

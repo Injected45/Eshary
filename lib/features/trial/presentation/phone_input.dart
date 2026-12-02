@@ -104,7 +104,7 @@ class _PhoneInputState extends State<PhoneInput> {
               ],
               decoration: InputDecoration(
                 labelText: widget.label,
-                prefixIcon: const Icon(Icons.phone, color: AppColors.textLow),
+                prefixIcon: Icon(Icons.phone, color: AppColors.textLow),
               ),
               onChanged: (_) => _emit(),
             ),

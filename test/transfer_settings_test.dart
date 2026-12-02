@@ -6,6 +6,7 @@ import 'package:eshary/features/settings/presentation/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 void main() {
   testWidgets('"إعدادات الحوالات" holds the six transfer settings',
@@ -25,6 +26,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await snap(tester, 'settings-transfers');
     expect(find.text('إعدادات الحوالات'), findsOneWidget, reason: 'the title');
     for (final t in [
       'شركات الصرافة',

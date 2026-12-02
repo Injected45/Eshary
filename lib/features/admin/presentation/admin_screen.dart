@@ -283,7 +283,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textHigh,
@@ -293,7 +293,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                 Text(
                   body,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 13,
                   ),
@@ -378,7 +378,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: TextField(
                 controller: _search,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'بحث بالبريد الإلكتروني أو رقم الهاتف',
                   prefixIcon: Icon(Icons.search, color: AppColors.textLow),
                 ),
@@ -404,7 +404,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                         padding: const EdgeInsets.all(20),
                         child: Column(
                           children: [
-                            const FaIcon(
+                            FaIcon(
                               FontAwesomeIcons.triangleExclamation,
                               color: AppColors.negative,
                             ),
@@ -412,7 +412,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                             Text(
                               friendlyError(e),
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textHigh,
                               ),
                             ),
@@ -439,7 +439,7 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
                     if (rows.isEmpty) {
                       return ListView(
                         padding: const EdgeInsets.all(16),
-                        children: const [
+                        children: [
                           SizedBox(height: 32),
                           Center(
                             child: Text(
@@ -535,7 +535,7 @@ class _PendingBanner extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.bell,
                 size: 16,
                 color: AppColors.warning,
@@ -544,14 +544,14 @@ class _PendingBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   '${parts.join(' • ')} — اضغط للمراجعة',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                   ),
                 ),
               ),
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 12,
                 color: AppColors.textLow,
@@ -613,7 +613,7 @@ class AdminUserCard extends StatelessWidget {
                     child: Text(
                       row.email,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -644,7 +644,7 @@ class AdminUserCard extends StatelessWidget {
                       ? const SizedBox.shrink()
                       : Row(
                           children: [
-                            const FaIcon(
+                            FaIcon(
                               FontAwesomeIcons.whatsapp,
                               size: 13,
                               color: AppColors.positive,
@@ -654,7 +654,7 @@ class AdminUserCard extends StatelessWidget {
                               row.phone!,
                               key: const ValueKey('user-phone'),
                               textDirection: TextDirection.ltr,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppColors.textMid,
                                 fontSize: 13,
                               ),
@@ -665,7 +665,7 @@ class AdminUserCard extends StatelessWidget {
                 // An administrator's account is permanent: no menu, nothing to
                 // change, block, delete or re-activate (the database refuses it too).
                 if (row.isAdmin)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(horizontal: 12),
                     child: FaIcon(
                       FontAwesomeIcons.lock,
@@ -676,7 +676,7 @@ class AdminUserCard extends StatelessWidget {
                   )
                 else
                   PopupMenuButton<AdminAction>(
-                    icon: const FaIcon(
+                    icon: FaIcon(
                       FontAwesomeIcons.ellipsisVertical,
                       size: 16,
                       color: AppColors.textLow,
@@ -708,7 +708,7 @@ class AdminUserCard extends StatelessWidget {
                           child: Text('إعادة التفعيل'),
                         )
                       else
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: AdminAction.suspend,
                           child: Text(
                             'إيقاف الحساب',
@@ -716,7 +716,7 @@ class AdminUserCard extends StatelessWidget {
                           ),
                         ),
                       if (!isSelf)
-                        const PopupMenuItem(
+                        PopupMenuItem(
                           value: AdminAction.delete,
                           child: Text(
                             'حذف الحساب',
@@ -734,9 +734,9 @@ class AdminUserCard extends StatelessWidget {
               children: [
                 _Chip(label: statusLabel, color: statusColor),
                 if (row.isAdmin)
-                  const _Chip(label: 'مشرف', color: AppColors.accent),
+                  _Chip(label: 'مشرف', color: AppColors.accent),
                 if (row.licenseType == 'lifetime')
-                  const _Chip(label: 'دائمة', color: AppColors.positive),
+                  _Chip(label: 'دائمة', color: AppColors.positive),
                 if (row.trialEndsAt != null && row.status == 'trial')
                   _Chip(
                     label: _remainingLabel(row.trialEndsAt!),
@@ -747,7 +747,7 @@ class AdminUserCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'انضم: ${dateOnly.format(row.createdAt.toLocal())}',
-              style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+              style: TextStyle(color: AppColors.textLow, fontSize: 11),
             ),
           ],
         ],

@@ -79,7 +79,7 @@ class PhoneChangesAdminScreen extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (e, _) => Center(child: Text(friendlyError(e))),
           data: (rows) => rows.isEmpty
-              ? const Center(
+              ? Center(
                   child: Text(
                     'لا توجد طلبات',
                     style: TextStyle(color: AppColors.textLow),
@@ -99,7 +99,7 @@ class PhoneChangesAdminScreen extends ConsumerWidget {
                         children: [
                           Text(
                             '${r['business_name']} — ${r['manager_name']}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textHigh,
                               fontWeight: FontWeight.w800,
                             ),
@@ -107,11 +107,11 @@ class PhoneChangesAdminScreen extends ConsumerWidget {
                           Text(
                             '${r['old_phone']}  ←  ${r['new_phone']}',
                             textDirection: TextDirection.ltr,
-                            style: const TextStyle(color: AppColors.textMid),
+                            style: TextStyle(color: AppColors.textMid),
                           ),
                           Text(
                             '${_label(r['status'] as String)} — ${formatTripoli(DateTime.parse(r['created_at'] as String))}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textLow,
                               fontSize: 12,
                             ),

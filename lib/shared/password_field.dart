@@ -32,7 +32,7 @@ class _PasswordFieldState extends State<PasswordField> {
       keyboardType: TextInputType.visiblePassword,
       decoration: InputDecoration(
         labelText: widget.label,
-        prefixIcon: const Icon(Icons.lock_outline, color: AppColors.textLow),
+        prefixIcon: Icon(Icons.lock_outline, color: AppColors.textLow),
         suffixIcon: IconButton(
           key: const ValueKey('password-eye'),
           tooltip: _show ? 'إخفاء' : 'إظهار',

@@ -100,14 +100,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                             border:
                                 Border.all(color: AppColors.glassBorderStrong),
                           ),
-                          child: const FaIcon(
+                          child: FaIcon(
                             FontAwesomeIcons.userPlus,
                             size: 22,
                             color: AppColors.positive,
                           ),
                         ),
                         const SizedBox(height: 18),
-                        const Text(
+                        Text(
                           'إنشاء حساب جديد',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -117,7 +117,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
+                        Text(
                           'أدخل بياناتك للبدء في استخدام التطبيق',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: AppColors.textLow),
@@ -125,7 +125,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         const SizedBox(height: 24),
                         TextField(
                           controller: _email,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'البريد الإلكتروني',
                             prefixIcon: Icon(Icons.alternate_email,
                                 color: AppColors.textLow),
@@ -148,7 +148,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                             ),
                             child: Text(
                               _error!,
-                              style: const TextStyle(color: AppColors.negative),
+                              style: TextStyle(color: AppColors.negative),
                             ),
                           ),
                         if (_error != null) const SizedBox(height: 12),
@@ -178,7 +178,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               ),
             ),
           ),
-          const SafeArea(
+          SafeArea(
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(

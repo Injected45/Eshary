@@ -51,7 +51,7 @@ class BranchesScreen extends ConsumerWidget {
               EdgeInsets.fromLTRB(16, 16, 16, contentBottomPadding(context)),
           children: [
             if (branches.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
@@ -65,7 +65,7 @@ class BranchesScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _BranchTile(branch: b),
               ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Text(
                 'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -92,7 +92,7 @@ class _BranchTile extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
         children: [
-          const FaIcon(
+          FaIcon(
             FontAwesomeIcons.codeBranch,
             size: 16,
             color: AppColors.accent,
@@ -101,7 +101,7 @@ class _BranchTile extends ConsumerWidget {
           Expanded(
             child: Text(
               branch.name,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textHigh,
@@ -126,7 +126,7 @@ class _BranchTile extends ConsumerWidget {
           ),
           IconButton(
             tooltip: 'حذف',
-            icon: const FaIcon(
+            icon: FaIcon(
               FontAwesomeIcons.trash,
               size: 14,
               color: AppColors.negative,
@@ -152,7 +152,7 @@ class _BranchTile extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'حذف الفرع؟',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -162,7 +162,7 @@ class _BranchTile extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'سيتم فصل الفرع عن أي موظف مرتبط به (دون حذف الموظف).',
                   textAlign: TextAlign.center,
                   style: TextStyle(

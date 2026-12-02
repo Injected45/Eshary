@@ -51,7 +51,7 @@ class CompaniesScreen extends ConsumerWidget {
               EdgeInsets.fromLTRB(16, 16, 16, contentBottomPadding(context)),
           children: [
             if (companies.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
@@ -65,7 +65,7 @@ class CompaniesScreen extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _CompanyTile(company: c),
               ),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 16),
               child: Text(
                 'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -102,7 +102,7 @@ class _CompanyTile extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             children: [
-              const FaIcon(FontAwesomeIcons.building,
+              FaIcon(FontAwesomeIcons.building,
                   size: 18, color: AppColors.accent),
               const SizedBox(width: 12),
               Expanded(
@@ -111,7 +111,7 @@ class _CompanyTile extends ConsumerWidget {
                   children: [
                     Text(
                       company.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.textHigh,
@@ -120,7 +120,7 @@ class _CompanyTile extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(
                       exchangeName,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.textLow,
                       ),
@@ -152,7 +152,7 @@ class _CompanyTile extends ConsumerWidget {
               ),
               IconButton(
                 tooltip: 'حذف',
-                icon: const FaIcon(
+                icon: FaIcon(
                   FontAwesomeIcons.trash,
                   size: 14,
                   color: AppColors.negative,
@@ -188,7 +188,7 @@ class _CompanyTile extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'حذف الشركة؟',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -198,7 +198,7 @@ class _CompanyTile extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'سيُحذف كافة الحسابات والصرافات المرتبطة بها.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textLow, fontSize: 13),

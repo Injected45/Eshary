@@ -106,7 +106,7 @@ class DateFilterBar extends StatelessWidget {
             ),
             if (showInvalidHint) ...[
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'حدّد تاريخ البداية والنهاية',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -210,7 +210,7 @@ class _DateField extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.calendar,
                 size: 13,
                 color: AppColors.textLow,
@@ -218,7 +218,7 @@ class _DateField extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.textLow,
                   fontSize: 12,
                 ),
@@ -228,7 +228,7 @@ class _DateField extends StatelessWidget {
                 child: Text(
                   display,
                   textAlign: TextAlign.end,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

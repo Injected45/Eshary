@@ -164,7 +164,7 @@ class _AddSubUserDialogState extends ConsumerState<AddSubUserDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Row(
+                Row(
                   children: [
                     FaIcon(
                       FontAwesomeIcons.userPlus,
@@ -218,7 +218,7 @@ class _AddSubUserDialogState extends ConsumerState<AddSubUserDialog> {
                       color: AppColors.warning.withValues(alpha: 0.4),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'الموظف الجديد يفتح تطبيقاً فارغاً. حدّد ما يستطيع فعله '
                     'من زر «صلاحيات» في بطاقته بعد الإضافة.',
                     style: TextStyle(
@@ -266,7 +266,7 @@ class _Label extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 12,
           color: AppColors.textMid,
           fontWeight: FontWeight.w500,

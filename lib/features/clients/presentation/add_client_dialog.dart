@@ -323,7 +323,7 @@ class _AddClientDialogState extends ConsumerState<AddClientDialog> {
                   Expanded(
                     child: Text(
                       _isEdit ? cfg.editTitle : cfg.addTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textHigh,

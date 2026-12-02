@@ -110,7 +110,7 @@ class RateFields extends StatelessWidget {
                       ? OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide:
-                              const BorderSide(color: AppColors.warning),
+                              BorderSide(color: AppColors.warning),
                         )
                       : null,
                 ),
@@ -199,7 +199,7 @@ class RateFields extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: AppColors.textMid,
                 fontWeight: FontWeight.w500,

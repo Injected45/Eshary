@@ -35,7 +35,7 @@ class EmployeeMyAccountScreen extends ConsumerWidget {
           child: Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textLow),
+            style: TextStyle(color: AppColors.textLow),
           ),
         ),
       ),
@@ -48,7 +48,7 @@ class EmployeeMyAccountScreen extends ConsumerWidget {
               child: GlassCard(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-                child: const Text(
+                child: Text(
                   'لم تنفّذ أي عملية بعد.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textLow, fontSize: 14),
@@ -132,7 +132,7 @@ class _TotalTile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+            style: TextStyle(color: AppColors.textLow, fontSize: 11),
           ),
           const SizedBox(height: 6),
           Text(
@@ -169,7 +169,7 @@ class _AccountCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.wallet,
                 size: 14,
                 color: AppColors.accent,
@@ -178,7 +178,7 @@ class _AccountCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   '${row.exchangeName} — ${row.companyName}$code',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -187,7 +187,7 @@ class _AccountCard extends StatelessWidget {
               ),
             ],
           ),
-          const Divider(color: AppColors.glassBorder, height: 20),
+          Divider(color: AppColors.glassBorder, height: 20),
           if (showOutgoing)
             _Line(
               label: 'بيع',
@@ -229,12 +229,12 @@ class _Line extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(color: AppColors.textMid, fontSize: 13),
+              style: TextStyle(color: AppColors.textMid, fontSize: 13),
             ),
           ),
           Text(
             '$count',
-            style: const TextStyle(color: AppColors.textLow, fontSize: 12),
+            style: TextStyle(color: AppColors.textLow, fontSize: 12),
           ),
           const SizedBox(width: 14),
           SizedBox(

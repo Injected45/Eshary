@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 // The reports of 0095. The fixtures are what the database really sent in
 // supabase/tests/reports95_test.mjs (WRITE_FIXTURES=1): a cash book with 3
@@ -170,9 +171,15 @@ void main() {
         names(debtView(a, side: DebtSide.ours, filter: DebtFilter.overLimit)),
         ['كريم', 'منير'],
       );
-      // never collected for 100 days; كريم paid yesterday
+      // never collected for 100 days; كريم paid the day before the fixture
+      // was written (its dates are fixed, so the day is too)
       expect(
-        names(debtView(a, side: DebtSide.ours, filter: DebtFilter.noSettle30)),
+        names(debtView(
+          a,
+          side: DebtSide.ours,
+          filter: DebtFilter.noSettle30,
+          now: DateTime.utc(2026, 10, 30),
+        )),
         ['منير'],
       );
       expect(names(debtView(a, side: DebtSide.ours, search: '5521')), ['كريم']);
@@ -196,6 +203,7 @@ void main() {
       expect(find.text('الدفتر نقدي'), findsOneWidget);
       expect(find.text('الدفتر مصرفي'), findsOneWidget);
       expect(find.text('الآجل'), findsOneWidget);
+      await snap(tester, 'period-report');
     });
 
     testWidgets('choosing another period asks once more', (tester) async {
@@ -215,6 +223,7 @@ void main() {
       await _open(tester, const DebtAgingScreen());
       expect(find.textContaining('منير'), findsOneWidget);
       expect(find.textContaining('كريم'), findsOneWidget);
+      await snap(tester, 'debts');
       expect(find.text('2 تجاوز الحد'), findsOneWidget);
       await tester.tap(find.text('علينا (1)'));
       await tester.pumpAndSettle();
@@ -248,6 +257,7 @@ void main() {
       expect(find.text('نتيجة بيع العملة'), findsOneWidget);
       expect(find.text('عمولات'), findsOneWidget);
       expect(find.textContaining('+32 % عن الفترة السابقة'), findsOneWidget);
+      await snap(tester, 'profit-loss');
       // one book
       await tester.tap(find.text('النقدي'));
       await tester.pumpAndSettle();

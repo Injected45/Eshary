@@ -47,7 +47,8 @@ final transfersScreenKey = GlobalKey<TransfersScreenState>();
 
 /// The four boxes of "خروج من حسابي" share this height and text style.
 const double _kFieldHeight = 48;
-const TextStyle _kFieldTextStyle = TextStyle(
+// a getter: the colour follows the light / dark mode
+TextStyle get _kFieldTextStyle => TextStyle(
   fontSize: 16,
   fontWeight: FontWeight.w600,
   color: AppColors.textHigh,
@@ -773,7 +774,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
           // Section 1 (top) — خروج من حسابي
           _CollapsibleSection(
             color: AppColors.negative,
-            header: const _NumberedSectionTitle(
+            header: _NumberedSectionTitle(
               1,
               'بيع من حسابي',
               color: AppColors.negative,
@@ -1012,7 +1013,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
                                         ? OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(14),
-                                            borderSide: const BorderSide(
+                                            borderSide: BorderSide(
                                               color: AppColors.negative,
                                             ),
                                           )
@@ -1047,7 +1048,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
                   ],
                 ),
                 if (_outgoingFieldsEnabled && _overBalance)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 6),
                     child: Text(
                       'يتجاوز رصيد الحساب',
@@ -1188,7 +1189,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const Center(
+          Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1214,7 +1215,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
             label: Text(_busy ? '...' : 'حفظ وفتح الرسائل'),
             style: FilledButton.styleFrom(
               backgroundColor: AppColors.positive,
-              foregroundColor: Colors.black,
+              foregroundColor: AppColors.onAccent,
               disabledBackgroundColor: AppColors.glassFillStrong,
               disabledForegroundColor: AppColors.textDim,
               padding: const EdgeInsets.symmetric(vertical: 14),
@@ -1253,7 +1254,7 @@ class TransfersScreenState extends ConsumerState<TransfersScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
               'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -1282,7 +1283,7 @@ class _SectionTitle extends StatelessWidget {
             height: 16,
             margin: const EdgeInsetsDirectional.only(end: 8),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [AppColors.accent, AppColors.positive],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -1293,7 +1294,7 @@ class _SectionTitle extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.textHigh,
@@ -1311,11 +1312,13 @@ class _NumberedSectionTitle extends StatelessWidget {
   const _NumberedSectionTitle(
     this.number,
     this.text, {
-    this.color = AppColors.accent,
-  });
+    Color? color,
+  }) : _color = color;
   final int number;
   final String text;
-  final Color color;
+  // the default follows the light / dark mode
+  final Color? _color;
+  Color get color => _color ?? AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -1346,7 +1349,7 @@ class _NumberedSectionTitle extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: AppColors.textHigh,
@@ -1372,7 +1375,7 @@ class _LabeledField extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               color: AppColors.textMid,
               fontWeight: FontWeight.w500,
@@ -1406,14 +1409,14 @@ class _EmptyExchangeCompaniesState extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            const FaIcon(
+            FaIcon(
               FontAwesomeIcons.circleInfo,
               size: 14,
               color: AppColors.textLow,
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: const Text(
+              child: Text(
                 'لا توجد شركات صرافة. تواصل مع المدير لإضافتها.',
                 style: TextStyle(
                   fontSize: 12,
@@ -1442,9 +1445,11 @@ class _EmptyExchangeCompaniesState extends ConsumerWidget {
 }
 
 class _IconBox extends StatelessWidget {
-  const _IconBox(this.icon, {this.color = AppColors.accent});
+  const _IconBox(this.icon, {Color? color}) : _color = color;
   final IconData icon;
-  final Color color;
+  // the default follows the light / dark mode
+  final Color? _color;
+  Color get color => _color ?? AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -1480,7 +1485,7 @@ class _CountBadge extends StatelessWidget {
       ),
       child: Text(
         '($count)',
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.accent,
           fontSize: 12,
           fontWeight: FontWeight.w700,

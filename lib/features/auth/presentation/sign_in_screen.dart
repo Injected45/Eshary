@@ -100,14 +100,14 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                             border:
                                 Border.all(color: AppColors.glassBorderStrong),
                           ),
-                          child: const FaIcon(
+                          child: FaIcon(
                             FontAwesomeIcons.lock,
                             size: 22,
                             color: AppColors.accent,
                           ),
                         ),
                         const SizedBox(height: 18),
-                        const Text(
+                        Text(
                           'مرحباً بعودتك إلى تطبيق إشاري',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -118,7 +118,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
+                        Text(
                           'تابع حوالاتك المالية، راجع عملياتك، وأدِر حساباتك من مكان واحد بكل أمان ووضوح.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
@@ -130,7 +130,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         const SizedBox(height: 24),
                         TextField(
                           controller: _email,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             labelText: 'البريد الإلكتروني',
                             prefixIcon: Icon(Icons.alternate_email,
                                 color: AppColors.textLow),
@@ -153,7 +153,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                             ),
                             child: Text(
                               _error!,
-                              style: const TextStyle(color: AppColors.negative),
+                              style: TextStyle(color: AppColors.negative),
                             ),
                           ),
                         if (_error != null) const SizedBox(height: 12),
@@ -183,7 +183,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
             ),
           ),
-          const SafeArea(
+          SafeArea(
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Padding(

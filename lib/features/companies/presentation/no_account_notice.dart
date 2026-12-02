@@ -32,7 +32,7 @@ class NoAccountNotice extends ConsumerWidget {
           decoration: const InputDecoration(),
           child: child,
         );
-    const low = TextStyle(color: AppColors.textLow, height: 1.5);
+    final low = TextStyle(color: AppColors.textLow, height: 1.5);
 
     if (exchanges.hasError && !exchanges.hasValue) {
       return box(
@@ -40,7 +40,7 @@ class NoAccountNotice extends ConsumerWidget {
           key: const ValueKey('accounts-load-failed'),
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'تعذّر تحميل حساباتك الآن، وليس أنها غير موجودة.',
               style: TextStyle(color: AppColors.negative, height: 1.5),
             ),
@@ -57,7 +57,7 @@ class NoAccountNotice extends ConsumerWidget {
 
     if (mine.isEmpty) {
       return box(
-        const Text(
+        Text(
           'لا توجد شركة لديك فيها حساب — أضف حساباً من تبويب حساباتي',
           key: ValueKey('accounts-none'),
           style: low,
@@ -76,9 +76,9 @@ class NoAccountNotice extends ConsumerWidget {
           Text(
             'لديك ${mine.length} حساب، لكن اسم شركته ليس في قائمة '
             '«شركات الصرافة»: ${missing.join('، ')}',
-            style: const TextStyle(color: AppColors.warning, height: 1.5),
+            style: TextStyle(color: AppColors.warning, height: 1.5),
           ),
-          const Text(
+          Text(
             'أضف الشركة بالاسم نفسه تمامًا من إعدادات الحوالات ← شركات الصرافة، '
             'أو عدّل اسم الحساب ليطابقها.',
             style: low,

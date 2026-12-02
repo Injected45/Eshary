@@ -243,7 +243,7 @@ class _AddCompanyDialogState extends ConsumerState<AddCompanyDialog> {
                         Expanded(
                           child: Text(
                             _isEdit ? 'تعديل بيانات الحساب' : 'إضافة حساب جديد',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textHigh,
@@ -410,7 +410,7 @@ class _AddCompanyDialogState extends ConsumerState<AddCompanyDialog> {
               key: const ValueKey('opening-cost-total'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: AppColors.textHigh),
+              style: TextStyle(color: AppColors.textHigh),
             ),
           ),
         ),
@@ -468,7 +468,7 @@ class _AddCompanyDialogState extends ConsumerState<AddCompanyDialog> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsetsDirectional.only(start: 12, bottom: 4),
           child: Text(
             'شركة الصرافة',
@@ -496,7 +496,7 @@ class _AddCompanyDialogState extends ConsumerState<AddCompanyDialog> {
                 border: Border.all(color: AppColors.glassBorder),
               ),
               child: Row(
-                children: const [
+                children: [
                   Expanded(
                     child: Text(
                       'إضافة شركة صرافة جديدة',

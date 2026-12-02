@@ -28,14 +28,28 @@ void main() {
     expect(sp.getString('theme:visual-mode'), 'deep');
   });
 
-  test('default is deep (OLED) on a fresh install', () async {
+  test('default is light on a fresh install (2026-12-02)', () async {
     SharedPreferences.setMockInitialValues({});
     final sp = await SharedPreferences.getInstance();
     final c = ProviderContainer(
       overrides: [sharedPreferencesProvider.overrideWithValue(sp)],
     );
     addTearDown(c.dispose);
-    expect(c.read(visualModeProvider), AppVisualMode.deep);
+    expect(c.read(visualModeProvider), AppVisualMode.light);
+  });
+
+  test('a choice from before the light mode is kept', () {
+    expect(decodeVisualMode('deep'), AppVisualMode.deep);
+    expect(decodeVisualMode('calm'), AppVisualMode.calm);
+    expect(decodeVisualMode(null), AppVisualMode.light);
+    expect(decodeVisualMode('light'), AppVisualMode.light);
+  });
+
+  test('dark before signing in, the chosen mode after', () {
+    expect(lightPaletteFor(AppVisualMode.light, signedIn: false), isFalse);
+    expect(lightPaletteFor(AppVisualMode.light, signedIn: true), isTrue);
+    expect(lightPaletteFor(AppVisualMode.deep, signedIn: true), isFalse);
+    expect(lightPaletteFor(AppVisualMode.calm, signedIn: true), isFalse);
   });
 
   testWidgets('LiquidBackground paints the base colour of the chosen mode',
@@ -74,15 +88,15 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  test('Settings has the two choices with their keys, and only those two', () {
+  test('Settings has the three choices with their keys', () {
     final src = File('lib/features/settings/presentation/settings_screen.dart')
         .readAsStringSync();
+    expect(src, contains("ValueKey('visual-mode-light')"));
     expect(src, contains("ValueKey('visual-mode-deep')"));
     expect(src, contains("ValueKey('visual-mode-calm')"));
     expect(src, contains("'شكل التطبيق'"));
     expect(src, contains("'داكن'"));
-    expect(src, contains("'عادي'"));
-    // only the two we introduced — no stray light-mode leftover
-    expect(src, isNot(contains("'فاتح'")));
+    expect(src, contains("'فاتح'"));
+    expect(src, contains("'كحلي'"));
   });
 }

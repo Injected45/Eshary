@@ -71,7 +71,7 @@ class AuthError extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: AppColors.negative.withValues(alpha: 0.4)),
       ),
-      child: Text(text, style: const TextStyle(color: AppColors.negative)),
+      child: Text(text, style: TextStyle(color: AppColors.negative)),
     );
   }
 }

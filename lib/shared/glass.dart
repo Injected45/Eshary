@@ -26,17 +26,21 @@ class GlassCard extends StatelessWidget {
     this.margin = EdgeInsets.zero,
     this.radius = 20,
     this.blur = 18,
-    this.fill = AppColors.glassFill,
-    this.border = AppColors.glassBorder,
-  });
+    Color? fill,
+    Color? border,
+  })  : _fill = fill,
+        _border = border;
 
   final Widget child;
   final EdgeInsets padding;
   final EdgeInsets margin;
   final double radius;
   final double blur;
-  final Color fill;
-  final Color border;
+  // the defaults follow the light / dark mode
+  final Color? _fill;
+  final Color? _border;
+  Color get fill => _fill ?? AppColors.glassFill;
+  Color get border => _border ?? AppColors.glassBorder;
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +48,12 @@ class GlassCard extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: const [
+        // a deep shadow on black; a soft lift on the light field
+        boxShadow: [
           BoxShadow(
-            color: Color(0x66000000),
-            blurRadius: 24,
-            offset: Offset(0, 12),
+            color: AppColors.cardShadow,
+            blurRadius: AppColors.isLight ? 12 : 24,
+            offset: Offset(0, AppColors.isLight ? 4 : 12),
           ),
         ],
       ),
@@ -57,12 +62,13 @@ class GlassCard extends StatelessWidget {
       // (slow on modest phones). [blur] is kept for the callers.
       child: Container(
         decoration: BoxDecoration(
+          // dark: glass fading out; light: a plain white card
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
               fill,
-              fill.withValues(alpha: 0.04),
+              AppColors.isLight ? fill : fill.withValues(alpha: 0.04),
             ],
           ),
           border: Border.all(color: border),

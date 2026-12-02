@@ -49,7 +49,7 @@ class CodeDisplayDialog extends StatelessWidget {
                       width: 2,
                     ),
                   ),
-                  child: const FaIcon(
+                  child: FaIcon(
                     FontAwesomeIcons.circleCheck,
                     color: AppColors.positive,
                     size: 28,
@@ -63,7 +63,7 @@ class CodeDisplayDialog extends StatelessWidget {
                       ? 'تم توليد كود دخول جديد'
                       : 'تم إنشاء حساب الموظف بنجاح',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textHigh,
@@ -88,7 +88,7 @@ class CodeDisplayDialog extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'كود الدخول المؤقت',
                       style: TextStyle(
                         fontSize: 12,
@@ -101,7 +101,7 @@ class CodeDisplayDialog extends StatelessWidget {
                       children: [
                         Text(
                           code,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w900,
                             color: AppColors.accent,
@@ -126,7 +126,7 @@ class CodeDisplayDialog extends StatelessWidget {
                             }
                           },
                           tooltip: 'نسخ',
-                          icon: const FaIcon(
+                          icon: FaIcon(
                             FontAwesomeIcons.copy,
                             size: 18,
                             color: AppColors.accent,
@@ -138,7 +138,7 @@ class CodeDisplayDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 4),
                 child: Text(
                   'يُسلَّم هذا الكود للموظف لاستخدامه في أول تسجيل دخول فقط. '
@@ -182,7 +182,7 @@ class _InfoRow extends StatelessWidget {
             width: 90,
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: AppColors.textLow,
               ),
@@ -191,7 +191,7 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textHigh,

@@ -171,7 +171,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 Text(
                   body,
                   style:
-                      const TextStyle(fontSize: 12, color: AppColors.textLow),
+                      TextStyle(fontSize: 12, color: AppColors.textLow),
                 ),
               ],
             ),
@@ -193,7 +193,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 Text(
                   'استعادة نسخة $when',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textHigh,
@@ -255,7 +255,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'اختر المشترك',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -412,7 +412,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textHigh,
@@ -422,7 +422,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 Text(
                   body,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 13,
                   ),
@@ -481,7 +481,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
+            Text(
               'يُنشأ نسخ احتياطي تلقائي كل 24 ساعة (منتصف الليل بتوقيت ليبيا) '
               'ويُحتفظ به 30 يوماً. اضغط «استعادة» بجانب أي نسخة محفوظة ليعود '
               'التطبيق فوراً إلى ما كان عليه وقت أخذها (تُحفظ نسخة أمان قبلها). '
@@ -517,7 +517,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               const LinearProgressIndicator(),
             ],
             const SizedBox(height: 24),
-            const Text(
+            Text(
               'النسخ المحفوظة',
               style: TextStyle(
                 fontSize: 15,
@@ -583,7 +583,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
               error: (e, _) => Text(friendlyError(e)),
               data: (rows) {
                 if (rows.isEmpty) {
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
                       'لا توجد نسخ محفوظة بعد',
@@ -624,14 +624,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                                 children: [
                                   Text(
                                     df.format(b.createdAt.toLocal()),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.textHigh,
                                     ),
                                   ),
                                   Text(
                                     '${_kindLabel(b.kind)} · ${_size(b.sizeBytes)}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
                                       color: AppColors.textLow,
                                     ),

@@ -67,7 +67,7 @@ class _PeriodReportScreenState extends ConsumerState<PeriodReportScreen> {
           Text(
             _period.label,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12.5, color: AppColors.textMid),
+            style: TextStyle(fontSize: 12.5, color: AppColors.textMid),
           ),
           const SizedBox(height: 8),
           async.when(
@@ -133,7 +133,7 @@ class _ReportBody extends StatelessWidget {
             child: Text(
               '${r.unpricedN} عملية بيع بلا سعر أو بلا تكلفة: خارج حساب الربح.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11.5, color: AppColors.warning),
+              style: TextStyle(fontSize: 11.5, color: AppColors.warning),
             ),
           ),
 

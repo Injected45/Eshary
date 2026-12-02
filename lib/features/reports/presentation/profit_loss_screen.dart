@@ -104,7 +104,7 @@ class _ProfitLossScreenState extends ConsumerState<ProfitLossScreen> {
           Text(
             _period.label,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12.5, color: AppColors.textMid),
+            style: TextStyle(fontSize: 12.5, color: AppColors.textMid),
           ),
           const SizedBox(height: 8),
           async.when(
@@ -206,7 +206,7 @@ class _Body extends StatelessWidget {
           ),
           ReportLine('الفترة السابقة', signedLydText(before.net)),
         ]),
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 4),
           child: Text(
             'من الحسابات الختامية: ربح البيع = دينار البيع − تكلفة الدولار المباع. '
@@ -264,7 +264,7 @@ class _PlLine extends StatelessWidget {
                 if (share != null) '${(share! * 100).round()} % من الإجمالي',
                 'السابقة ${lydText(before)}',
               ].join('  ·  '),
-              style: const TextStyle(fontSize: 11, color: AppColors.textLow),
+              style: TextStyle(fontSize: 11, color: AppColors.textLow),
             ),
           ],
         ),

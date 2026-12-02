@@ -217,7 +217,7 @@ class _CustomerStatementScreenState
             error: (e, _) => Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.negative),
+              style: TextStyle(color: AppColors.negative),
             ),
             data: (s) => GlassCard(
               child: Column(
@@ -236,7 +236,7 @@ class _CustomerStatementScreenState
                     _limit == null
                         ? 'بلا حد دين: لا بيع بالآجل له'
                         : 'حد الدين ${_lyd(_limit!)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textLow,
                     ),
@@ -340,7 +340,7 @@ class _CustomerStatementScreenState
         balance: s.opening,
       ),
       if (s.entries.isEmpty)
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(vertical: 20),
           child: Text(
             'لا حركة في هذه الفترة',
@@ -399,7 +399,7 @@ class _Line extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         color: AppColors.textLow,
                       ),
@@ -422,7 +422,7 @@ class _Line extends StatelessWidget {
                 Text(
                   customerBalanceLabel(balance, formatMoney),
                   style:
-                      const TextStyle(fontSize: 11, color: AppColors.textMid),
+                      TextStyle(fontSize: 11, color: AppColors.textMid),
                 ),
               ],
             ),

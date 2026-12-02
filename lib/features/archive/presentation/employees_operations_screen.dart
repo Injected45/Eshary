@@ -139,7 +139,7 @@ class _EmployeesOperationsScreenState
           ),
           const SizedBox(height: 14),
           if (keys.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: Center(
                 child: Text(
@@ -243,7 +243,7 @@ class _CreatorRow extends StatelessWidget {
                       children: [
                         Text(
                           label,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textHigh,
@@ -253,7 +253,7 @@ class _CreatorRow extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           '$count عملية',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             color: AppColors.textLow,
                           ),
@@ -261,7 +261,7 @@ class _CreatorRow extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const FaIcon(
+                  FaIcon(
                     FontAwesomeIcons.chevronLeft,
                     size: 12,
                     color: AppColors.textLow,
@@ -269,7 +269,7 @@ class _CreatorRow extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              const Divider(height: 1, color: AppColors.glassBorder),
+              Divider(height: 1, color: AppColors.glassBorder),
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -333,7 +333,7 @@ class _MiniStat extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10,
               color: AppColors.textLow,
             ),

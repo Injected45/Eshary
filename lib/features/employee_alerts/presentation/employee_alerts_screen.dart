@@ -68,7 +68,7 @@ class EmployeeAlertsScreen extends ConsumerWidget {
             child: Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow),
+              style: TextStyle(color: AppColors.textLow),
             ),
           ),
         ),
@@ -121,7 +121,7 @@ class EmployeeAlertsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text(
+              Text(
                 'إشعارات العمليات',
                 style: TextStyle(
                   color: AppColors.textMid,
@@ -221,7 +221,7 @@ class _NavCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textHigh,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -230,7 +230,7 @@ class _NavCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),
@@ -242,7 +242,7 @@ class _NavCard extends StatelessWidget {
                 _CountBadge(count: unread),
                 const SizedBox(width: 8),
               ],
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 14,
                 color: AppColors.textLow,
@@ -326,7 +326,7 @@ class EmployeeAlertsListScreen extends ConsumerWidget {
       body: async.isLoading && all.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : alerts.isEmpty
-              ? const Center(
+              ? Center(
                   child: Padding(
                     padding: EdgeInsets.all(40),
                     child: Text(
@@ -427,7 +427,7 @@ class _AlertTile extends ConsumerWidget {
                     Text(
                       '${showEmployee ? '${alert.employeeName} · ' : ''}'
                       '${_dateFmt.format(alert.createdAt)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),
@@ -439,7 +439,7 @@ class _AlertTile extends ConsumerWidget {
                 Container(
                   width: 10,
                   height: 10,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.accent,
                     shape: BoxShape.circle,
                   ),
@@ -477,7 +477,7 @@ class _AlertTile extends ConsumerWidget {
               children: [
                 Text(
                   'إشعار #$number',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textMid,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -486,7 +486,7 @@ class _AlertTile extends ConsumerWidget {
                 const SizedBox(height: 10),
                 Text(
                   alertText(alert),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textHigh,
                     fontSize: 15,
                     height: 1.7,
@@ -495,7 +495,7 @@ class _AlertTile extends ConsumerWidget {
                 const SizedBox(height: 10),
                 Text(
                   'التاريخ والزمن: ${_dateFmt.format(alert.createdAt)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 12,
                   ),
@@ -568,13 +568,13 @@ class SentMessagesScreen extends ConsumerWidget {
             child: Text(
               friendlyError(e),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textLow),
+              style: TextStyle(color: AppColors.textLow),
             ),
           ),
         ),
         data: (messages) {
           if (messages.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
                 child: Text(
@@ -614,7 +614,7 @@ class SentMessagesScreen extends ConsumerWidget {
                             (first.title ?? '').isEmpty
                                 ? 'رسالة'
                                 : first.title!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textHigh,
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
@@ -624,7 +624,7 @@ class SentMessagesScreen extends ConsumerWidget {
                         IconButton(
                           tooltip: 'حذف',
                           visualDensity: VisualDensity.compact,
-                          icon: const FaIcon(
+                          icon: FaIcon(
                             FontAwesomeIcons.trashCan,
                             size: 14,
                             color: AppColors.negative,
@@ -642,7 +642,7 @@ class SentMessagesScreen extends ConsumerWidget {
                     ),
                     Text(
                       first.body,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textMid,
                         fontSize: 13,
                         height: 1.6,
@@ -651,7 +651,7 @@ class SentMessagesScreen extends ConsumerWidget {
                     const SizedBox(height: 8),
                     Text(
                       'إلى: ${names.join('، ')}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),
@@ -660,7 +660,7 @@ class SentMessagesScreen extends ConsumerWidget {
                     Text(
                       '${_dateFmt.format(first.createdAt)} · '
                       'قرأها $read من ${group.length}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textLow,
                         fontSize: 11,
                       ),

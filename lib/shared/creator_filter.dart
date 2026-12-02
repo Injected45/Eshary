@@ -82,7 +82,7 @@ class CreatorFilter<T> extends ConsumerWidget {
         color: AppColors.bgDeep,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: AppColors.glassBorderStrong),
+          side: BorderSide(color: AppColors.glassBorderStrong),
         ),
         itemBuilder: (_) => [
           _menuItem(
@@ -171,12 +171,12 @@ class CreatorFilter<T> extends ConsumerWidget {
                   children: [
                     Text(
                       '$count عملية',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10,
                         color: AppColors.textLow,
                       ),
                     ),
-                    const Text(
+                    Text(
                       ' • ',
                       style: TextStyle(
                         fontSize: 10,
@@ -197,7 +197,7 @@ class CreatorFilter<T> extends ConsumerWidget {
             ),
           ),
           if (isSelected)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(left: 4),
               child: FaIcon(
                 FontAwesomeIcons.check,
@@ -243,7 +243,7 @@ class _SelectedField extends StatelessWidget {
             child: FaIcon(icon, size: 10, color: AppColors.accent),
           ),
           const SizedBox(width: 10),
-          const Text(
+          Text(
             'تصفية المنفّذ:',
             style: TextStyle(
               fontSize: 11,
@@ -254,7 +254,7 @@ class _SelectedField extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textHigh,
@@ -262,7 +262,7 @@ class _SelectedField extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          const FaIcon(
+          FaIcon(
             FontAwesomeIcons.chevronDown,
             size: 11,
             color: AppColors.textLow,

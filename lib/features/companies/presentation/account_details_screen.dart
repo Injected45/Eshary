@@ -128,7 +128,7 @@ class _AccountDetailsScreenState extends ConsumerState<AccountDetailsScreen> {
                       skipError: true,
                       data: (exchanges) {
                         if (exchanges.isEmpty) {
-                          return const Padding(
+                          return Padding(
                             padding: EdgeInsets.symmetric(vertical: 8),
                             child: Text(
                               'لا توجد بيانات صرافة',
@@ -166,13 +166,13 @@ class _AccountDetailsScreenState extends ConsumerState<AccountDetailsScreen> {
                       ),
                       error: (e, _) => Text(
                         '$e',
-                        style: const TextStyle(color: AppColors.negative),
+                        style: TextStyle(color: AppColors.negative),
                       ),
                     ),
                   ],
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
                 child: Text(
                   'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -202,7 +202,7 @@ class _SectionHeader extends StatelessWidget {
           height: 16,
           margin: const EdgeInsetsDirectional.only(end: 8),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [AppColors.accent, AppColors.positive],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -214,7 +214,7 @@ class _SectionHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 14,
             color: AppColors.textHigh,
@@ -240,7 +240,7 @@ class _KvRow extends StatelessWidget {
           width: 120,
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textLow,
               fontSize: 11,
             ),
@@ -250,7 +250,7 @@ class _KvRow extends StatelessWidget {
         Expanded(
           child: Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textHigh,
               fontSize: 14,
               fontWeight: FontWeight.w600,

@@ -96,16 +96,18 @@ class _SubscriptionBannerState extends ConsumerState<SubscriptionBanner>
                     Expanded(
                       child: Text(
                         banner.$1,
-                        style: const TextStyle(
-                          color: Colors.black,
+                        // on the coloured strip: black on the bright dark-mode
+                        // colours, white on the deeper light-mode ones
+                        style: TextStyle(
+                          color: AppColors.onAccent,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                    const Text(
+                    Text(
                       'التفاصيل',
-                      style: TextStyle(color: Colors.black, fontSize: 11),
+                      style: TextStyle(color: AppColors.onAccent, fontSize: 11),
                     ),
                   ],
                 ),

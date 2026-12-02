@@ -135,7 +135,11 @@ class _BannerState extends State<_Banner> with SingleTickerProviderStateMixin {
               AppColors.bgPanel.withValues(alpha: 0.45),
             ),
           );
-    final border = Colors.white.withValues(alpha: tint == null ? 0.38 : 0.45);
+    // a white rim on the dark glass; a grey hairline on the light field,
+    // where a white one would vanish
+    final border = AppColors.isLight
+        ? AppColors.glassBorderStrong
+        : Colors.white.withValues(alpha: tint == null ? 0.38 : 0.45);
     final curve = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
     return Positioned(
       top: top + 8,
@@ -173,16 +177,18 @@ class _BannerState extends State<_Banner> with SingleTickerProviderStateMixin {
                         color: fill,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: border),
-                        boxShadow: const [
+                        boxShadow: [
                           BoxShadow(
-                            color: Color(0x55000000),
+                            color: AppColors.isLight
+                                ? AppColors.cardShadow
+                                : const Color(0x55000000),
                             blurRadius: 18,
                             offset: Offset(0, 6),
                           ),
                         ],
                       ),
                       child: DefaultTextStyle.merge(
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textHigh,
                           fontSize: 14,
                           height: 1.5,

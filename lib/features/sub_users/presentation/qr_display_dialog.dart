@@ -126,7 +126,7 @@ class _QrDisplayDialogState extends State<QrDisplayDialog> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'QR دخول الموظف',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -139,7 +139,7 @@ class _QrDisplayDialogState extends State<QrDisplayDialog> {
                 Text(
                   '${widget.employeeName} · ${widget.phoneNumber}',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textLow,
                     fontSize: 13,
                   ),
@@ -207,7 +207,7 @@ class _QrDisplayDialogState extends State<QrDisplayDialog> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                const Text(
+                Text(
                   'يعمل مرة واحدة فقط. يمسحه الموظف أمامك، أو شاركه معه إن كان بعيداً '
                   '(أرسله له وحده فقط، فمن يملك الصورة يستطيع الدخول خلال 10 دقائق).',
                   textAlign: TextAlign.center,

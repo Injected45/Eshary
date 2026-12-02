@@ -113,7 +113,7 @@ class _PendingActivationScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
+        Text(
           'تعذّر التحقق من حالة الحساب',
           textAlign: TextAlign.center,
           style: TextStyle(
@@ -126,7 +126,7 @@ class _PendingActivationScreenState
         Text(
           friendlyError(error),
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.textLow),
+          style: TextStyle(color: AppColors.textLow),
         ),
         const SizedBox(height: 18),
         FilledButton(
@@ -164,7 +164,7 @@ class _PendingActivationScreenState
             ),
             border: Border.all(color: AppColors.glassBorderStrong),
           ),
-          child: const FaIcon(
+          child: FaIcon(
             FontAwesomeIcons.hourglassHalf,
             size: 22,
             color: AppColors.warning,
@@ -174,7 +174,7 @@ class _PendingActivationScreenState
         Text(
           headline,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
             color: AppColors.textHigh,
@@ -184,7 +184,7 @@ class _PendingActivationScreenState
         Text(
           body,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.textLow, height: 1.5),
+          style: TextStyle(color: AppColors.textLow, height: 1.5),
         ),
         const SizedBox(height: 18),
         Align(alignment: Alignment.center, child: badge),
@@ -193,7 +193,7 @@ class _PendingActivationScreenState
           GlassPanel(
             child: Row(
               children: [
-                const FaIcon(
+                FaIcon(
                   FontAwesomeIcons.envelope,
                   size: 14,
                   color: AppColors.textLow,
@@ -204,7 +204,7 @@ class _PendingActivationScreenState
                     email,
                     textAlign: TextAlign.start,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textHigh,
                       fontSize: 13,
                     ),
@@ -219,7 +219,7 @@ class _PendingActivationScreenState
           GlassPanel(
             child: Row(
               children: [
-                const FaIcon(
+                FaIcon(
                   FontAwesomeIcons.clock,
                   size: 14,
                   color: AppColors.textLow,
@@ -228,7 +228,7 @@ class _PendingActivationScreenState
                 Expanded(
                   child: Text(
                     'تنتهي الفترة التجريبية: ${_formatDate(s.trialEndsAt!)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textHigh,
                       fontSize: 13,
                     ),
@@ -272,7 +272,7 @@ class _PendingActivationScreenState
       skipLoadingOnReload: true,
       skipError: true,
       loading: () => const [],
-      error: (e, _) => const [
+      error: (e, _) => [
         SizedBox(height: 14),
         GlassPanel(
           child: Text(
@@ -284,7 +284,7 @@ class _PendingActivationScreenState
       ],
       data: (SubscriptionState st) {
         if (st.status == 'time_untrusted') {
-          return const [
+          return [
             SizedBox(height: 14),
             GlassPanel(
               child: Text(
@@ -297,7 +297,7 @@ class _PendingActivationScreenState
         if (st.status != 'expired') return const [];
         return [
           const SizedBox(height: 14),
-          const GlassPanel(
+          GlassPanel(
             child: Text(
               'بياناتك محفوظة ولن تُحذف. يمكنك طلب الاشتراك أو تمديد التجربة وستراجع الإدارة طلبك.',
               style: TextStyle(color: AppColors.textMid, fontSize: 13),

@@ -24,7 +24,8 @@ class _Page {
   final String subtitle;
 }
 
-const _pages = [
+// a getter: the tints follow the light / dark mode
+List<_Page> get _pages => [
   _Page(
     kind: _SceneKind.plane,
     tint: AppColors.accent,
@@ -165,7 +166,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                     padding: const EdgeInsets.fromLTRB(0, 8, 16, 0),
                     child: TextButton(
                       onPressed: _finish,
-                      child: const Text(
+                      child: Text(
                         'تخطّي',
                         style: TextStyle(color: AppColors.textLow),
                       ),
@@ -210,7 +211,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                             _pages[_index].title,
                             key: ValueKey('title_$_index'),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textHigh,
@@ -226,7 +227,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                               _pages[_index].subtitle,
                               key: ValueKey('sub_$_index'),
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 height: 1.6,
                                 color: AppColors.textMid,
@@ -748,7 +749,7 @@ class _WormIndicator extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
             gradient: active
-                ? const LinearGradient(
+                ? LinearGradient(
                     colors: [AppColors.accent, AppColors.positive],
                   )
                 : null,

@@ -370,7 +370,7 @@ class _EmployeeHomeShellState extends ConsumerState<EmployeeHomeShell>
                         color: AppColors.accent.withValues(alpha: 0.4),
                       ),
                     ),
-                    child: const FaIcon(
+                    child: FaIcon(
                       FontAwesomeIcons.userTie,
                       size: 18,
                       color: AppColors.accent,
@@ -383,7 +383,7 @@ class _EmployeeHomeShellState extends ConsumerState<EmployeeHomeShell>
                       children: [
                         Text(
                           identity.employeeName,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textHigh,
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
@@ -392,7 +392,7 @@ class _EmployeeHomeShellState extends ConsumerState<EmployeeHomeShell>
                         const SizedBox(height: 2),
                         Text(
                           _permissionsLabel(identity.permissions),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textLow,
                             fontSize: 12,
                           ),
@@ -448,7 +448,7 @@ class _NoPermissionsView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const FaIcon(
+            FaIcon(
               FontAwesomeIcons.userLock,
               size: 42,
               color: AppColors.textLow,
@@ -457,14 +457,14 @@ class _NoPermissionsView extends StatelessWidget {
             Text(
               'مرحباً $name',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textHigh,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'لم تُمنح أي صلاحية بعد.\nتواصل مع المدير ليحدد لك ما تستطيع فعله.\nستظهر الأقسام هنا تلقائياً فور منحك الصلاحيات.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -522,9 +522,10 @@ class _GlassBottomNav extends StatelessWidget {
               color: AppColors.glassFillStrong,
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppColors.glassBorder),
-              boxShadow: const [
+              // deep on black, a soft lift on the light field
+              boxShadow: [
                 BoxShadow(
-                  color: Color(0x66000000),
+                  color: AppColors.cardShadow,
                   blurRadius: 28,
                   offset: Offset(0, 14),
                 ),

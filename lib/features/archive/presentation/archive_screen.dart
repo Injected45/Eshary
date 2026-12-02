@@ -107,7 +107,7 @@ class _ArchiveScreenState extends ConsumerState<ArchiveScreen> {
         // An employee sees only the type(s) they are allowed to execute or
         // close (admins: both).
         if (!seesExits && !seesEntries)
-          const GlassCard(
+          GlassCard(
             child: Text(
               'لا توجد أنواع عمليات مفعّلة لحسابك بعد. '
               'تواصل مع المدير لتفعيل البيع أو الشراء.',
@@ -189,7 +189,7 @@ class _ArchiveScreenState extends ConsumerState<ArchiveScreen> {
               ),
             ),
           ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(vertical: 16),
           child: Text(
             'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -246,7 +246,7 @@ class _StatCard extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textMid,
               fontSize: 13,
             ),
@@ -262,7 +262,7 @@ class _StatCard extends StatelessWidget {
               ),
             )
           else
-            const Text(
+            Text(
               'لا توجد إقفالات بعد',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -340,7 +340,7 @@ class _DiffNavTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       'فرق الحركة',
                       style: TextStyle(
                         color: AppColors.textMid,
@@ -372,7 +372,7 @@ class _DiffNavTile extends StatelessWidget {
                         const SizedBox(width: 6),
                         Text(
                           caption,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textLow,
                             fontSize: 11,
                           ),
@@ -383,7 +383,7 @@ class _DiffNavTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 12,
                 color: AppColors.textLow,
@@ -440,7 +440,7 @@ class _EmployeesNavTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 12,
                 color: AppColors.textLow,
@@ -509,14 +509,14 @@ class _DetailNavTile extends StatelessWidget {
                   border: Border.all(color: AppColors.glassBorder),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const FaIcon(
+                child: FaIcon(
                   FontAwesomeIcons.filePdf,
                   size: 14,
                   color: AppColors.textMid,
                 ),
               ),
               const SizedBox(width: 6),
-              const FaIcon(
+              FaIcon(
                 FontAwesomeIcons.chevronLeft,
                 size: 12,
                 color: AppColors.textLow,

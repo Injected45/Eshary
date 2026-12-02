@@ -94,7 +94,7 @@ class _SendEmployeeMessageDialogState
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'إرسال رسالة للموظفين',
                 style: TextStyle(
                   color: AppColors.textHigh,
@@ -116,7 +116,7 @@ class _SendEmployeeMessageDialogState
                 const SizedBox(height: 8),
                 Flexible(
                   child: active.isEmpty
-                      ? const Padding(
+                      ? Padding(
                           padding: EdgeInsets.all(12),
                           child: Text(
                             'لا يوجد موظفون فعّالون.',
@@ -150,7 +150,7 @@ class _SendEmployeeMessageDialogState
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     'ستصل إلى ${active.length} موظف فعّال.',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textLow,
                       fontSize: 12,
                     ),

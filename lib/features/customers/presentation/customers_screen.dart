@@ -84,7 +84,7 @@ class CustomersScreen extends ConsumerWidget {
           child: Text(
             friendlyError(e),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         ),
         data: (all) {
@@ -94,7 +94,7 @@ class CustomersScreen extends ConsumerWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.textMid,
                       ),
@@ -130,7 +130,7 @@ class CustomersScreen extends ConsumerWidget {
               totals('الدفتر المصرفي', CustomerTotals.of(all, book: 'bank')),
               const SizedBox(height: 12),
               if (all.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
                   child: Text(
                     'لا توجد ذمم بعد. البيع أو الشراء بالآجل يفتح حساب '
@@ -176,7 +176,7 @@ class _Total extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: AppColors.textMid),
+          style: TextStyle(fontSize: 12, color: AppColors.textMid),
         ),
         const SizedBox(height: 4),
         FittedBox(

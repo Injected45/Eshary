@@ -77,7 +77,7 @@ class SubscriptionScreen extends ConsumerWidget {
               loading: () => const Center(
                 child: CircularProgressIndicator(strokeWidth: 2),
               ),
-              error: (e, _) => const GlassCard(
+              error: (e, _) => GlassCard(
                 padding: EdgeInsets.all(20),
                 child: Text(
                   'لا يوجد اتصال بالإنترنت. تتوقف العمليات المحمية حتى يعود الاتصال بالخادم.',
@@ -143,7 +143,7 @@ class SubscriptionScreen extends ConsumerWidget {
             Text(
               text,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textMid, height: 1.6),
+              style: TextStyle(color: AppColors.textMid, height: 1.6),
             ),
           ],
           if (s.status == 'trial' && left != null) ...[
@@ -206,13 +206,13 @@ class SubscriptionScreen extends ConsumerWidget {
         children: [
           FaIcon(icon, size: 14, color: AppColors.textLow),
           const SizedBox(width: 10),
-          Text(k, style: const TextStyle(color: AppColors.textLow)),
+          Text(k, style: TextStyle(color: AppColors.textLow)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               v,
               textAlign: TextAlign.end,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.textHigh,
                 fontWeight: FontWeight.w700,
               ),

@@ -295,7 +295,7 @@ class _AccountStatementScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
+                Text(
                   'نوع الكشف',
                   style: TextStyle(
                     color: AppColors.textMid,
@@ -333,7 +333,7 @@ class _AccountStatementScreenState
                 if (_scope == StatementScope.employee) ...[
                   const SizedBox(height: 10),
                   if (employeeList.isEmpty)
-                    const Text(
+                    Text(
                       'لا يوجد موظفون بعد.',
                       style: TextStyle(color: AppColors.textLow, fontSize: 12),
                     )
@@ -392,7 +392,7 @@ class _AccountStatementScreenState
               child: Text(
                 friendlyError(dataAsync.error!),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textLow),
+                style: TextStyle(color: AppColors.textLow),
               ),
             )
           else if (statement != null) ...[
@@ -477,7 +477,7 @@ class _Tile extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textLow, fontSize: 11),
+            style: TextStyle(color: AppColors.textLow, fontSize: 11),
           ),
           const SizedBox(height: 4),
           FittedBox(
@@ -515,7 +515,7 @@ class _StatementTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (statement.isEmpty) {
-      return const GlassCard(
+      return GlassCard(
         padding: EdgeInsets.symmetric(vertical: 28, horizontal: 16),
         child: Text(
           'لا توجد عمليات في هذه الفترة.',
@@ -529,7 +529,7 @@ class _StatementTable extends StatelessWidget {
           child: Text(
             t,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textMid,
               fontSize: 12,
               fontWeight: FontWeight.w800,
@@ -558,7 +558,7 @@ class _StatementTable extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: const Text(
+                child: Text(
                   'التاريخ',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -573,14 +573,14 @@ class _StatementTable extends StatelessWidget {
               head('الرصيد'),
             ],
           ),
-          const Divider(color: AppColors.glassBorder, height: 14),
+          Divider(color: AppColors.glassBorder, height: 14),
           if (statement.openingBalance != 0) ...[
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Expanded(
+                  Expanded(
                     flex: 2,
                     child: Text(
                       'رصيد افتتاحي',
@@ -602,7 +602,7 @@ class _StatementTable extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(color: AppColors.glassBorder, height: 1),
+            Divider(color: AppColors.glassBorder, height: 1),
           ],
           for (final e in statement.entries) ...[
             Padding(
@@ -616,7 +616,7 @@ class _StatementTable extends StatelessWidget {
                       children: [
                         Text(
                           dateFmt.format(e.at),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textHigh,
                             fontSize: 12,
                           ),
@@ -626,7 +626,7 @@ class _StatementTable extends StatelessWidget {
                               ? '${timeFmt.format(e.at)} · ${whoOf(e.employeeId)}'
                               : timeFmt.format(e.at),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textLow,
                             fontSize: 10,
                           ),
@@ -638,7 +638,7 @@ class _StatementTable extends StatelessWidget {
                             textAlign: TextAlign.center,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.textMid,
                               fontSize: 10,
                             ),
@@ -646,7 +646,7 @@ class _StatementTable extends StatelessWidget {
                         if (e.cancelled)
                           Text(
                             e.isReversal ? 'قيد عكسي (إلغاء)' : 'ملغاة',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.cancelled,
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
@@ -671,7 +671,7 @@ class _StatementTable extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(color: AppColors.glassBorder, height: 1),
+            Divider(color: AppColors.glassBorder, height: 1),
           ],
         ],
       ),

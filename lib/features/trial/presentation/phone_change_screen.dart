@@ -115,7 +115,7 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       Text(
         'الرقم الحالي: ${st['phone'] ?? ''}',
         textDirection: TextDirection.rtl,
-        style: const TextStyle(color: AppColors.textHigh),
+        style: TextStyle(color: AppColors.textHigh),
       ),
       const SizedBox(height: 12),
     ];
@@ -124,7 +124,7 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       children.addAll([
         Text(
           'أُرسل رمز إلى الرقم الجديد ${st['newPhone'] ?? ''}. أدخله لتأكيد أنه رقمك.',
-          style: const TextStyle(color: AppColors.textMid, height: 1.6),
+          style: TextStyle(color: AppColors.textMid, height: 1.6),
         ),
         const SizedBox(height: 12),
         CodeField(
@@ -162,7 +162,7 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       children.addAll([
         Text(
           'تم تأكيد الرقم الجديد ${st['newPhone'] ?? ''}. بانتظار موافقة الإدارة؛ يبقى رقمك الحالي ساري المفعول حتى ذلك الحين.',
-          style: const TextStyle(color: AppColors.textMid, height: 1.6),
+          style: TextStyle(color: AppColors.textMid, height: 1.6),
         ),
         TextButton(
           onPressed: _busy ? null : () => _run(repo.phoneChangeCancel),
@@ -174,7 +174,7 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
         children.add(
           Text(
             'رُفض الطلب السابق${(st['note'] as String?)?.isNotEmpty == true ? ': ${st['note']}' : ''}',
-            style: const TextStyle(color: AppColors.negative),
+            style: TextStyle(color: AppColors.negative),
           ),
         );
         children.add(const SizedBox(height: 8));
@@ -183,13 +183,13 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
         children.add(
           Text(
             'التغيير التالي متاح بعد ${formatTripoli(next)}',
-            style: const TextStyle(color: AppColors.textLow, fontSize: 12),
+            style: TextStyle(color: AppColors.textLow, fontSize: 12),
           ),
         );
         children.add(const SizedBox(height: 8));
       }
       children.addAll([
-        const Text(
+        Text(
           'اكتب الرقم الجديد. سيصله رمز على واتساب، ثم تراجع الإدارة الطلب. يُسمح بتغيير واحد كل 30 يوماً، ويصل تنبيه إلى رقمك القديم.',
           style: TextStyle(color: AppColors.textMid, height: 1.6, fontSize: 13),
         ),
@@ -213,7 +213,7 @@ class _PhoneChangeScreenState extends ConsumerState<PhoneChangeScreen> {
       children.add(
         Text(
           _left == null ? _error! : '$_error (متبقي $_left محاولة)',
-          style: const TextStyle(color: AppColors.negative),
+          style: TextStyle(color: AppColors.negative),
         ),
       );
     }

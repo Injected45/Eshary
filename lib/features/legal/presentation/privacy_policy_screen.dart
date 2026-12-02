@@ -112,7 +112,7 @@ class PolicyText extends StatelessWidget {
         children.add(const SizedBox(height: 10));
         children.add(Text(
           line.substring(3),
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.accent,
             fontSize: 15,
             fontWeight: FontWeight.w800,
@@ -122,7 +122,7 @@ class PolicyText extends StatelessWidget {
       } else if (line.startsWith('# ')) {
         children.add(Text(
           line.substring(2),
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textHigh,
             fontSize: 18,
             fontWeight: FontWeight.w800,
@@ -134,11 +134,11 @@ class PolicyText extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('•  ', style: TextStyle(color: AppColors.textLow)),
+              Text('•  ', style: TextStyle(color: AppColors.textLow)),
               Expanded(
                 child: Text(
                   line.substring(2),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textMid,
                     fontSize: 13,
                     height: 1.7,
@@ -151,7 +151,7 @@ class PolicyText extends StatelessWidget {
       } else {
         children.add(Text(
           line,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.textMid,
             fontSize: 13,
             height: 1.7,

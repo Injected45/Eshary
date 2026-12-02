@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 final _t0 = DateTime(2026, 1, 1);
 
@@ -128,6 +129,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('X-100'), findsOneWidget, reason: 'account code');
     expect(find.text('شركة الصرافة'), findsWidgets, reason: 'company');
+    await snap(tester, 'purchase');
   });
 
   testWidgets('several accounts: nothing chosen, sender section is locked',

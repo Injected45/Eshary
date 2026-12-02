@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'support/snap.dart';
 
 class _FakeCompaniesRepo implements CompaniesRepository {
   @override
@@ -155,6 +156,7 @@ void main() {
     expect(find.text('X-100'), findsOneWidget, reason: 'account code');
     expect(find.text('2,500.00'), findsOneWidget, reason: 'balance');
     expect(find.text('REF-0001'), findsOneWidget, reason: 'reference');
+    await snap(tester, 'sale');
   });
 
   testWidgets('several accounts: nothing is chosen for me', (tester) async {

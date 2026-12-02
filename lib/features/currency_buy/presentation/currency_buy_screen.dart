@@ -50,7 +50,8 @@ enum _PendingBuyKind { pending, execute }
 
 /// The reference and value boxes share this height and text style.
 const double _kFieldHeight = 48;
-const TextStyle _kFieldTextStyle = TextStyle(
+// a getter: the colour follows the light / dark mode
+TextStyle get _kFieldTextStyle => TextStyle(
   fontSize: 16,
   fontWeight: FontWeight.w600,
   color: AppColors.textHigh,
@@ -459,7 +460,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
     required double amountUsd,
   }) {
     final amountText = '${formatMoney(amountUsd)} \$';
-    const tint = AppColors.positive;
+    final tint = AppColors.positive;
     const title = 'تأكيد تنفيذ الشراء';
     const confirmLabel = 'تنفيذ';
     return showGlassDialog<bool>(
@@ -496,7 +497,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                 Center(
                   child: Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textHigh,
@@ -508,7 +509,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                   child: RichText(
                     textAlign: TextAlign.center,
                     text: TextSpan(
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.textMid,
                         height: 1.5,
@@ -519,7 +520,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                         ),
                         TextSpan(
                           text: amountText,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: tint,
                             fontWeight: FontWeight.w700,
                           ),
@@ -530,7 +531,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Divider(color: AppColors.glassBorder, height: 1),
+                Divider(color: AppColors.glassBorder, height: 1),
                 const SizedBox(height: 14),
                 Row(children: [
                   Expanded(
@@ -561,7 +562,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                       label: Text(confirmLabel),
                       style: FilledButton.styleFrom(
                         backgroundColor: tint,
-                        foregroundColor: Colors.black,
+                        foregroundColor: AppColors.onAccent,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
                     ),
@@ -820,7 +821,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
         children: [
           _CollapsibleSection(
             color: AppColors.positive,
-            header: const _AccentSectionTitle(
+            header: _AccentSectionTitle(
               text: 'شراء لحسابي',
               color: AppColors.positive,
               icon: FontAwesomeIcons.userTie,
@@ -879,7 +880,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                       return DropdownButtonFormField<String>(
                         value: liveValue,
                         isExpanded: true,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'اسم الشركة',
                           suffixIcon: _IconBox(
                             FontAwesomeIcons.building,
@@ -944,7 +945,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                           hintText: _exchangeCompanyName == null
                               ? 'اختر شركة الصرافة أولاً'
                               : 'اسم الحساب',
-                          suffixIcon: const _IconBox(
+                          suffixIcon: _IconBox(
                             FontAwesomeIcons.wallet,
                             color: AppColors.warning,
                           ),
@@ -984,7 +985,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                     controller: TextEditingController(
                       text: _exchange?.ourCode ?? '',
                     ),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: 'كود الحساب',
                       suffixIcon: _IconBox(
                         FontAwesomeIcons.user,
@@ -999,7 +1000,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
           const SizedBox(height: 14),
           _CollapsibleSection(
             color: AppColors.accent,
-            header: const _AccentSectionTitle(
+            header: _AccentSectionTitle(
               text: 'الجهة المرسلة',
               color: AppColors.accent,
               icon: FontAwesomeIcons.paperPlane,
@@ -1098,7 +1099,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                       return DropdownButtonFormField<String>(
                         value: liveValue,
                         isExpanded: true,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'اسم الشركة المرسلة',
                           suffixIcon: _IconBox(
                             FontAwesomeIcons.building,
@@ -1149,7 +1150,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                           hintText: _senderCompany == null
                               ? 'اختر الشركة المرسلة أولاً'
                               : 'اسم حساب المرسل',
-                          suffixIcon: const _IconBox(
+                          suffixIcon: _IconBox(
                             FontAwesomeIcons.wallet,
                             color: AppColors.accent,
                           ),
@@ -1221,7 +1222,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                                   key: const ValueKey('ref-prefix-edit'),
                                   onTap: _editSenderLetters,
                                   borderRadius: BorderRadius.circular(8),
-                                  child: const Padding(
+                                  child: Padding(
                                     padding: EdgeInsets.all(5),
                                     child: FaIcon(
                                       FontAwesomeIcons.penToSquare,
@@ -1327,7 +1328,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
                       : null,
                 ),
                 if (lydOnCredit(_lydMethod) && _client == null)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 6),
                     child: Text(
                       'الشراء بالآجل يُسجَّل على الجهة المرسلة: اخترها أولًا.',
@@ -1351,7 +1352,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
               label: Text(_busy ? '...' : 'حفظ'),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.positive,
-                foregroundColor: Colors.black,
+                foregroundColor: AppColors.onAccent,
                 disabledBackgroundColor: AppColors.glassFillStrong,
                 disabledForegroundColor: AppColors.textDim,
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -1366,7 +1367,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
           const SizedBox(height: 24),
           _CollapsibleSection(
             header: Row(children: [
-              const Expanded(
+              Expanded(
                 child: _AccentSectionTitle(
                   text: 'شراء منفذ',
                   color: AppColors.positive,
@@ -1399,7 +1400,7 @@ class _CurrencyBuyScreenState extends ConsumerState<CurrencyBuyScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
               'شركة الرحالة للبرمجيات . جميع الحقوق محفوظة 2026 ©',
@@ -1512,7 +1513,7 @@ class _AccentSectionTitle extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: AppColors.textHigh,
@@ -1549,7 +1550,7 @@ class _LabeledField extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Text(
       label,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 12,
         color: AppColors.textMid,
         fontWeight: FontWeight.w500,
@@ -1590,14 +1591,14 @@ class _EmptyClientsState extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            const FaIcon(
+            FaIcon(
               FontAwesomeIcons.circleInfo,
               size: 14,
               color: AppColors.textLow,
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: const Text(
+              child: Text(
                 'لا توجد جهات مرسلة محفوظة. تواصل مع المدير لإضافتها.',
                 style: TextStyle(
                   fontSize: 12,
@@ -1645,14 +1646,14 @@ class _EmptyExchangeCompaniesState extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            const FaIcon(
+            FaIcon(
               FontAwesomeIcons.circleInfo,
               size: 14,
               color: AppColors.textLow,
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: const Text(
+              child: Text(
                 'لا توجد شركات صرافة. تواصل مع المدير لإضافتها.',
                 style: TextStyle(
                   fontSize: 12,
@@ -1681,9 +1682,11 @@ class _EmptyExchangeCompaniesState extends ConsumerWidget {
 }
 
 class _IconBox extends StatelessWidget {
-  const _IconBox(this.icon, {this.color = AppColors.accent});
+  const _IconBox(this.icon, {Color? color}) : _color = color;
   final IconData icon;
-  final Color color;
+  // the default follows the light / dark mode
+  final Color? _color;
+  Color get color => _color ?? AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
